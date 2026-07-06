@@ -146,7 +146,7 @@ export async function mountMicroApp(
     }
 
     mountedStyles = await mountMicroAppStyles(app);
-    const remoteModule = await import(/* webpackIgnore: true */ entryUrl);
+    const remoteModule = await import(/* @vite-ignore */ /* webpackIgnore: true */ entryUrl);
     const fullContext: MicroAppContext = { ...context, app };
 
     if (app.runtime.type === 'html-fragment' || app.runtime.type === 'iframe') {
@@ -305,7 +305,7 @@ async function installViteReactRefreshPreamble(entryUrl: string): Promise<void> 
   if (window.__vite_plugin_react_preamble_installed__) return;
 
   const appOrigin = new URL(entryUrl).origin;
-  const runtime = (await import(/* webpackIgnore: true */ `${appOrigin}/@react-refresh`)) as ViteReactRuntime;
+  const runtime = (await import(/* @vite-ignore */ /* webpackIgnore: true */ `${appOrigin}/@react-refresh`)) as ViteReactRuntime;
   runtime.injectIntoGlobalHook(window);
   window.$RefreshReg$ = () => {};
   window.$RefreshSig$ = () => (type: unknown) => type;

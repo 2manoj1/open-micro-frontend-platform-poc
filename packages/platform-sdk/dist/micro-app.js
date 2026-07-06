@@ -21,7 +21,7 @@ export async function mountMicroApp(app, container, context = { shellOrigin: win
             await installViteReactRefreshPreamble(entryUrl);
         }
         mountedStyles = await mountMicroAppStyles(app);
-        const remoteModule = await import(/* webpackIgnore: true */ entryUrl);
+        const remoteModule = await import(/* @vite-ignore */ /* webpackIgnore: true */ entryUrl);
         const fullContext = { ...context, app };
         if (app.runtime.type === 'html-fragment' || app.runtime.type === 'iframe') {
             throw new Error(`${app.name} is a ${app.runtime.type} remote and must be rendered by the shell server/HTML renderer`);
@@ -153,7 +153,7 @@ async function installViteReactRefreshPreamble(entryUrl) {
     if (window.__vite_plugin_react_preamble_installed__)
         return;
     const appOrigin = new URL(entryUrl).origin;
-    const runtime = (await import(/* webpackIgnore: true */ `${appOrigin}/@react-refresh`));
+    const runtime = (await import(/* @vite-ignore */ /* webpackIgnore: true */ `${appOrigin}/@react-refresh`));
     runtime.injectIntoGlobalHook(window);
     window.$RefreshReg$ = () => { };
     window.$RefreshSig$ = () => (type) => type;

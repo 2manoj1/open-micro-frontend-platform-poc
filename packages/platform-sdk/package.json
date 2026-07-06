@@ -32,6 +32,7 @@
   },
   "sideEffects": false,
   "files": [
+    "*.ts",
     "dist",
     "LICENSE",
     "README.md"
@@ -51,54 +52,67 @@
     },
     "./client": {
       "types": "./dist/client.d.ts",
+      "development": "./client.ts",
       "import": "./dist/client.js"
     },
     "./event-bus": {
       "types": "./dist/event-bus.d.ts",
+      "development": "./event-bus.ts",
       "import": "./dist/event-bus.js"
     },
     "./html-fragment": {
       "types": "./dist/html-fragment.d.ts",
+      "development": "./html-fragment.ts",
       "import": "./dist/html-fragment.js"
     },
     "./mcp-app": {
       "types": "./dist/mcp-app.d.ts",
+      "development": "./mcp-app.ts",
       "import": "./dist/mcp-app.js"
     },
     "./mcp-standard": {
       "types": "./dist/mcp-standard.d.ts",
+      "development": "./mcp-standard.ts",
       "import": "./dist/mcp-standard.js"
     },
     "./micro-app": {
       "types": "./dist/micro-app.d.ts",
+      "development": "./micro-app.ts",
       "import": "./dist/micro-app.js"
     },
     "./observability": {
       "types": "./dist/observability.d.ts",
+      "development": "./observability.ts",
       "import": "./dist/observability.js"
     },
     "./next": {
       "types": "./dist/next.d.ts",
+      "development": "./next.ts",
       "import": "./dist/next.js"
     },
     "./registry": {
       "types": "./dist/registry.d.ts",
+      "development": "./registry.ts",
       "import": "./dist/registry.js"
     },
     "./runtime-state": {
       "types": "./dist/runtime-state.d.ts",
+      "development": "./runtime-state.ts",
       "import": "./dist/runtime-state.js"
     },
     "./shell": {
       "types": "./dist/shell.d.ts",
+      "development": "./shell.ts",
       "import": "./dist/shell.js"
     },
     "./web-mcp": {
       "types": "./dist/web-mcp.d.ts",
+      "development": "./web-mcp.ts",
       "import": "./dist/web-mcp.js"
     },
     "./configurable-app": {
       "types": "./dist/configurable-app.d.ts",
+      "development": "./configurable-app.ts",
       "import": "./dist/configurable-app.js"
     },
     "./configurable-app-server": {

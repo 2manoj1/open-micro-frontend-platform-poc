@@ -31,7 +31,7 @@ For manual dev mode:
 pnpm dev:all
 ```
 
-The CLI starts example apps first, waits for their dev endpoints, then starts the shell. Open the shell only after the final ready message prints. By default, the shell runs at:
+The CLI first builds the workspace packages required by the shell, then starts example apps, waits for their dev endpoints, and starts the shell. This means a fresh clone only needs `pnpm install` followed by `pnpm dev:all`; no manual SDK build is required. Open the shell only after the final ready message prints. By default, the shell runs at:
 
 ```text
 http://127.0.0.1:3001/dashboard
@@ -53,6 +53,12 @@ Check that every dev endpoint is responding:
 
 ```bash
 pnpm dev:check
+```
+
+Maintainers can verify the fresh-clone path by clearing generated package output and caches, starting dev mode, and running the health check:
+
+```bash
+pnpm dev:check:fresh
 ```
 
 Use the same environment variables for `pnpm dev:all` and `pnpm dev:check` when your machine needs different ports:

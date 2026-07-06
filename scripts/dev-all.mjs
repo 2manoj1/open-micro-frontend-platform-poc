@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { createServer } from 'node:net'
 import path from 'node:path'
 import { devHost, docsUrl, formatPortOptions, serviceUrl, services, shellPublicEnv } from './dev-config.mjs'
@@ -8,6 +8,7 @@ const rootDir = process.cwd()
 const binExtension = process.platform === 'win32' ? '.cmd' : ''
 const nextBin = path.join(rootDir, 'node_modules', '.bin', `next${binExtension}`)
 const viteBin = path.join(rootDir, 'node_modules', '.bin', `vite${binExtension}`)
+const pnpmBin = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm'
 
 let stopping = false
 let exitCode = 0
@@ -21,6 +22,7 @@ process.on('SIGINT', () => {
 process.on('SIGTERM', stopAll)
 
 printBanner()
+ensureWorkspaceBuild()
 await assertPortsAvailable()
 
 const remoteServices = services.filter((service) => service.runner !== 'next')
@@ -87,9 +89,10 @@ function printBanner() {
   console.log('Build portable applications for Web and AI.')
   console.log('')
   console.log('Startup order:')
-  console.log('  1. Start example apps')
-  console.log('  2. Wait for example dev endpoints')
-  console.log('  3. Start the shell')
+  console.log('  1. Build workspace packages required by the shell')
+  console.log('  2. Start example apps')
+  console.log('  3. Wait for example dev endpoints')
+  console.log('  4. Start the shell')
   console.log('')
   console.log('Configured services:')
   for (const service of services) {
@@ -107,6 +110,22 @@ function printBanner() {
   console.log('  pnpm dev:check')
   console.log('')
   console.log('The final shell URL prints after all examples are ready.')
+  console.log('')
+}
+
+function ensureWorkspaceBuild() {
+  console.log('Preparing workspace packages for dev...')
+  const result = spawnSync(pnpmBin, ['--filter', '@portakit/design-system', '--filter', '@portakit/core', 'build'], {
+    cwd: rootDir,
+    env: process.env,
+    stdio: 'inherit',
+  })
+
+  if (result.status !== 0) {
+    console.error('')
+    console.error('Workspace packages did not build. Fix the package error above, then retry pnpm dev:all.')
+    process.exit(result.status ?? 1)
+  }
   console.log('')
 }
 
