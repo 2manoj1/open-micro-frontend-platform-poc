@@ -1,4 +1,11 @@
 import archImage from '../../../docs/assets/arch_mf.png'
+import type { StaticImageData } from 'next/image'
+import aiAssistantImage from '../../../docs/assets/examples/ai-assistant-capability.png'
+import billingImage from '../../../docs/assets/examples/billing-capability.png'
+import customerImage from '../../../docs/assets/examples/customer-capability.png'
+import knowledgeImage from '../../../docs/assets/examples/knowledge-fragment.png'
+import mcpDemoImage from '../../../docs/assets/examples/mcp-apps-demo.png'
+import shellDashboardImage from '../../../docs/assets/examples/shell-dashboard.png'
 
 const navItems = [
   ['start', 'Get Started'],
@@ -44,6 +51,45 @@ const examples = [
   ['MCP Apps demo', 'apps/mcp-demo and tools/mcp-apps-server'],
   ['Next.js shell', 'apps/shell'],
   ['Official docs', 'apps/docs'],
+]
+
+type ExampleScreenshot = {
+  title: string
+  description: string
+  image: StaticImageData
+}
+
+const exampleScreenshots: ExampleScreenshot[] = [
+  {
+    title: 'Shell dashboard',
+    description: 'Manifest-driven runtime composition across every registered capability.',
+    image: shellDashboardImage,
+  },
+  {
+    title: 'Customer capability',
+    description: 'A React app mounted through the SDK as an independently deployable surface.',
+    image: customerImage,
+  },
+  {
+    title: 'Billing capability',
+    description: 'Domain UI loaded by the shell through the same runtime contract.',
+    image: billingImage,
+  },
+  {
+    title: 'AI Assistant',
+    description: 'AI-native app surface with MCP Apps and browser-agent fallback paths.',
+    image: aiAssistantImage,
+  },
+  {
+    title: 'MCP Apps demo',
+    description: 'Portable capability running as an MCP Apps resource for AI hosts.',
+    image: mcpDemoImage,
+  },
+  {
+    title: 'Knowledge fragment',
+    description: 'Static HTML fragment rendered without a client framework runtime.',
+    image: knowledgeImage,
+  },
 ]
 
 export default function DocsHome() {
@@ -206,6 +252,17 @@ const html = createMcpAppHtml(app, {
         </DocSection>
 
         <DocSection id="examples" eyebrow="Examples" title="Use this repository as the example suite">
+          <div className="exampleGallery" aria-label="PortaKit example screenshots">
+            {exampleScreenshots.map(({ title, description, image }) => (
+              <figure key={title}>
+                <img src={image.src} alt={`${title} screenshot`} />
+                <figcaption>
+                  <strong>{title}</strong>
+                  <span>{description}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
           <div className="table">
             {examples.map(([label, path]) => (
               <div key={label}>

@@ -41,7 +41,7 @@
     "mcp:check:local": "node scripts/check-mcp-cloud.mjs --base http://localhost:8787 --mcp-demo-origin http://localhost:5181 --allow-localhost",
     "mcp:inspector": "node scripts/mcp-inspector.mjs",
     "mcp:tunnel:config": "cloudflared tunnel route dns --overwrite-dns 9804562b-ff0b-467b-ad54-ac4887446a77 portakit-demo.manojmukherjee.co.in && cloudflared tunnel route dns --overwrite-dns 9804562b-ff0b-467b-ad54-ac4887446a77 portakit-docs.manojmukherjee.co.in",
-    "mcp:tunnel": "cloudflared tunnel --config cloudflare/mcp-apps-tunnel.yml run open-micro-platform-mcp",
+    "mcp:tunnel": "cloudflared tunnel --config cloudflare/mcp-apps-tunnel.yml run 9804562b-ff0b-467b-ad54-ac4887446a77",
     "prod:check:local": "node scripts/check-prod-local.mjs",
     "prod:serve:local": "node scripts/prod-serve-local.mjs",
     "docker:build": "docker compose build",
@@ -56,7 +56,7 @@
   "pnpm": {
     "overrides": {
       "hono": "4.12.25",
-      "postcss": "8.5.15",
+      "postcss": "8.5.16",
       "typescript": "6.0.3"
     }
   },
@@ -64,15 +64,15 @@
     "@vitejs/plugin-react": "^6.0.2",
     "clsx": "^2.1.1",
     "lucide-react": "1.21.0",
-    "next": "16.2.9",
+    "next": "16.2.10",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "tailwind-merge": "^3.4.0",
-    "vite": "8.0.16"
+    "vite": "8.1.3"
   },
   "devDependencies": {
     "@modelcontextprotocol/inspector": "0.22.0",
     "esbuild": "0.28.1",
-    "playwright-core": "1.61.0"
+    "playwright-core": "1.61.1"
   }
 }

@@ -291,7 +291,7 @@ docs/
 - [Security](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [2030 Architecture RFC](rfcs/0001-vision.md)
-- [MVP Summary](POC_SUMMARY.md)
+- [MVP Summary](PROJECT_SUMMARY.md)
 
 ## Community and Governance
 

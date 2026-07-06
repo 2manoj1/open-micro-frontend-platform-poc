@@ -80,7 +80,7 @@ mindmap
 ## 4. Critical Architecture Review & Risks
 
 ### Risk 1: Performance Degradation via Dependency Bloat
-* **Critical Issue**: In the current POC, each MFE is built as an independent library. If the Customer app bundles React 19, the Billing app bundles React 19, and the Vue Commerce app bundles Vue, the user's browser loads multiple copies of these libraries.
+* **Critical Issue**: In the current prototype, each MFE is built as an independent library. If the Customer app bundles React 19, the Billing app bundles React 19, and the Vue Commerce app bundles Vue, the user's browser loads multiple copies of these libraries.
 * **Impact**: LCP (Largest Contentful Paint) and INP (Interaction to Next Paint) will degrade dramatically.
 * **Mitigation**: The platform needs a **Shared Dependency Manager** (using import maps or CDN-hosted peer dependencies) that allows remotes to declare dependencies as `external` while resolving them to shared runtime instances *without* coupling their build scripts.
 

@@ -275,6 +275,46 @@ pre {
   gap: 10px;
 }
 
+.exampleGallery {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+.exampleGallery figure {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.exampleGallery img {
+  aspect-ratio: 16 / 10;
+  background: var(--panel-strong);
+  display: block;
+  object-fit: cover;
+  object-position: top left;
+  width: 100%;
+}
+
+.exampleGallery figcaption {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.exampleGallery figcaption strong {
+  color: var(--text);
+}
+
+.exampleGallery figcaption span {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
 .table div {
   align-items: start;
   display: grid;
@@ -340,6 +380,7 @@ pre {
 @media (max-width: 720px) {
   .commandGrid,
   .cardGrid,
+  .exampleGallery,
   .table div {
     grid-template-columns: 1fr;
   }
