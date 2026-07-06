@@ -47,7 +47,7 @@ jobs:
 
       - name: Upload screenshots and reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: platform-e2e-artifacts
           if-no-files-found: warn
