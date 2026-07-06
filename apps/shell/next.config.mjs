@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ['@openmf/core'],
+  transpilePackages: ['@portakit/core'],
   devIndicators: false,
   images: {
     unoptimized: true,

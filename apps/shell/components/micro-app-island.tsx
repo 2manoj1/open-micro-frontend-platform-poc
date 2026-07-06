@@ -14,7 +14,7 @@ import {
   type MountedMicroApp,
   type PlatformLogEntry,
   waitForMicroAppReady,
-} from '@openmf/core';
+} from '@portakit/core';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -62,6 +62,7 @@ export function MicroAppIsland({ appConfig }: { appConfig: MicroAppConfig }) {
 
     let cancelled = false;
     const container = containerRef.current;
+    const readyAbortController = new AbortController();
 
     async function load() {
       try {
@@ -80,11 +81,17 @@ export function MicroAppIsland({ appConfig }: { appConfig: MicroAppConfig }) {
 
         mountedRef.current = mounted;
         setRuntimeState(createMicroAppRuntimeState(appConfig, 'mounting'));
-        await waitForMicroAppReady(container);
+        await waitForMicroAppReady(container, {
+          signal: readyAbortController.signal,
+          timeoutMs: appConfig.dev?.viteReactRefresh ? 10_000 : 4_000,
+        });
         if (!cancelled) {
           setRuntimeState(createMicroAppRuntimeState(appConfig, 'ready'));
         }
       } catch (err) {
+        if (cancelled || readyAbortController.signal.aborted) {
+          return;
+        }
         captureError(err, 'micro-app-load', {
           entryUrl: appConfig.entryUrl,
           runtime: appConfig.runtime.type,
@@ -115,6 +122,7 @@ export function MicroAppIsland({ appConfig }: { appConfig: MicroAppConfig }) {
 
     return () => {
       cancelled = true;
+      readyAbortController.abort();
       window.removeEventListener('error', handleWindowError);
       window.removeEventListener('unhandledrejection', handleUnhandledRejection);
       void mountedRef.current?.unmount();

@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm --filter @openmf/core build && pnpm --filter @micro-frontend/shell build",
+  "buildCommand": "pnpm --filter @portakit/core build && pnpm --filter @portakit/shell build",
   "outputDirectory": "apps/shell/.next"
 }

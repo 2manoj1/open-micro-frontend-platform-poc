@@ -307,7 +307,7 @@ export function startPlatformAppServer(options: PlatformAppOptions, config: Stan
 }
 
 // Create a unified MCP server for the shell (multi-app registration)
-export function createUnifiedMcpServer(apps: any[], serverName = 'open-micro-platform-unified-mcp') {
+export function createUnifiedMcpServer(apps: any[], serverName = 'portakit-unified-mcp') {
   const server = new McpServer(
     {
       name: serverName,
@@ -326,7 +326,7 @@ export function createUnifiedMcpServer(apps: any[], serverName = 'open-micro-pla
   server.registerTool(
     'list_open_micro_apps',
     {
-      title: 'List Open Micro Platform Apps',
+      title: 'List PortaKit Apps',
       description: 'List micro apps currently registered in the platform shell.',
       inputSchema: {},
     },

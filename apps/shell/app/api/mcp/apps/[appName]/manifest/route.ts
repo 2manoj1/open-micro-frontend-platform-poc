@@ -1,4 +1,4 @@
-import { createMcpAppResourceDescriptor } from '@openmf/core'
+import { createMcpAppResourceDescriptor } from '@portakit/core'
 import { getMicroApp, resolveRelativeAppUrls } from '@/lib/micro-apps'
 import { getPublicRequestOrigin } from '@/lib/request-origin'
 

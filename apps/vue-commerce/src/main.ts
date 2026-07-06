@@ -1,5 +1,5 @@
 import { createApp, type App as VueAppInstance } from 'vue';
-import { defineMicroAppElement } from '@openmf/core/client';
+import { defineMicroAppElement } from '@portakit/core/client';
 import VueCommerceApp from './VueCommerceApp.vue';
 import './app.css';
 

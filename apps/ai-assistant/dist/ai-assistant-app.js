@@ -19846,7 +19846,7 @@ function ck({ apiBaseUrl: n } = {}) {
   }, []), (0, vt.useEffect)(() => {
     const Q = mf({
       name: "assistant_summarize_platform_health",
-      description: "Summarize the currently visible Open Micro Platform dashboard health signals and suggest the next action.",
+      description: "Summarize the currently visible PortaKit dashboard health signals and suggest the next action.",
       inputSchema: {
         type: "object",
         properties: { question: {
@@ -19957,13 +19957,13 @@ function ck({ apiBaseUrl: n } = {}) {
     const ce = le.current;
     if (ce?.status === "connected") {
       try {
-        await ce.updateModelContext(`Open Micro Platform context: ${Ur}`), await ce.sendLog("info", {
+        await ce.updateModelContext(`PortaKit context: ${Ur}`), await ce.sendLog("info", {
           appId: "ai-assistant",
           action: "ask",
           runtime: "ai-native-host-model"
         });
         const We = await ce.requestHostCompletion([
-          "Answer this as the Open Micro Platform AI Assistant.",
+          "Answer this as the PortaKit AI Assistant.",
           "Be concise, operational, and use the known cross-app context.",
           `Known platform context: ${Ur}`,
           `User question: ${Q}`
@@ -19976,8 +19976,8 @@ function ck({ apiBaseUrl: n } = {}) {
       } catch {
       }
       try {
-        if (await ce.updateModelContext(`Open Micro Platform context: ${Ur}`), !pk(await ce.sendHostMessage([
-          "Answer this as the Open Micro Platform AI Assistant.",
+        if (await ce.updateModelContext(`PortaKit context: ${Ur}`), !pk(await ce.sendHostMessage([
+          "Answer this as the PortaKit AI Assistant.",
           "Use the platform context already shared by the widget.",
           `User question: ${Q}`
         ].join(`
@@ -19995,7 +19995,7 @@ function ck({ apiBaseUrl: n } = {}) {
       try {
         return We = await window.LanguageModel.create(), {
           text: oi("Chrome Built-in AI", await We.prompt([
-            "You are the Open Micro Platform AI Assistant.",
+            "You are the PortaKit AI Assistant.",
             "Answer as a concise platform operator.",
             `Use this known context: ${Ur}`,
             `User question: ${Q}`

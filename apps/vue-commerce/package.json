@@ -1,5 +1,5 @@
 {
-  "name": "@micro-frontend/vue-commerce-app",
+  "name": "@portakit/vue-commerce-app",
   "version": "1.0.0",
   "description": "Vue Commerce Micro App",
   "type": "module",
@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@openmf/core": "workspace:*",
+    "@portakit/core": "workspace:*",
     "vue": "3.5.38"
   },
   "devDependencies": {

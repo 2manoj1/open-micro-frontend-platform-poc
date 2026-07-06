@@ -1,5 +1,5 @@
 {
-  "name": "@micro-frontend/design-system",
+  "name": "@portakit/design-system",
   "version": "1.0.0",
   "description": "Platform design tokens and singleton UI contract for micro apps",
   "type": "module",

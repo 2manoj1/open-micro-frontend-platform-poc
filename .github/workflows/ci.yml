@@ -34,5 +34,8 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Security audit
+        run: pnpm audit --prod
+
       - name: SDK publish validation
-        run: pnpm --filter @openmf/core validate
+        run: pnpm --filter @portakit/core validate

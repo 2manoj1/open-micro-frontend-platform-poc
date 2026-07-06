@@ -1,4 +1,4 @@
-import { createMcpAppResourceDescriptor } from '@openmf/core'
+import { createMcpAppResourceDescriptor } from '@portakit/core'
 import { getMicroApps, resolveRelativeAppUrls } from '@/lib/micro-apps'
 import { getPublicRequestOrigin } from '@/lib/request-origin'
 
@@ -8,7 +8,7 @@ export async function GET(request: Request) {
 
   return Response.json({
     protocol: 'mcp-apps',
-    shell: 'open-micro-platform',
+    shell: 'portakit',
     apps: apps
       .filter((app) => app.capabilities?.mcpApps?.enabled)
       .map((app) => {

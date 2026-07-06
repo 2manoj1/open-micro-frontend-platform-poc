@@ -1,6 +1,6 @@
-# Micro Frontend Platform POC - Documentation Index
+# PortaKit Prototype - Documentation Index
 
-Welcome to the Micro Frontend Platform Proof-of-Concept! This document serves as your guide to all project documentation.
+Welcome to the PortaKit Prototype! This document serves as your guide to all project documentation.
 
 ## 📖 Start Here
 
@@ -28,7 +28,7 @@ Welcome to the Micro Frontend Platform Proof-of-Concept! This document serves as
 ## 🗂️ Project Structure
 
 ```
-micro-frontend-platform/
+portakit/
 ├── INDEX.md                    ← You are here
 ├── QUICKSTART.md              ← 5-minute setup
 ├── POC_SUMMARY.md             ← Architecture overview
@@ -88,7 +88,7 @@ micro-frontend-platform/
 ### EventBus Pattern
 Communication layer for loose coupling between apps:
 ```typescript
-import { eventBus, PlatformEvents } from '@openmf/core'
+import { eventBus, PlatformEvents } from '@portakit/core'
 
 // Subscribe
 eventBus.on(PlatformEvents.USER_LOGGED_IN, (event) => {

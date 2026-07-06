@@ -1,6 +1,6 @@
 import { headers } from 'next/headers';
 import { AlertCircle, CheckCircle2, FileText, Inbox } from 'lucide-react';
-import { fetchMicroAppHtmlFragment, normalizeError, type MicroAppConfig } from '@openmf/core';
+import { fetchMicroAppHtmlFragment, normalizeError, type MicroAppConfig } from '@portakit/core';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export async function HtmlFragmentMicroApp({ appConfig }: { appConfig: MicroAppConfig }) {

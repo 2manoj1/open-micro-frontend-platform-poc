@@ -1,8 +1,8 @@
-# OpenMF
+# PortaKit
 
-Framework-neutral, AI-native micro frontend platform for self-deployable apps.
+Build portable applications for web and AI.
 
-This repository contains the OpenMF prototype and the publishable SDK package, `@openmf/core`. It explores where frontend architecture is going: apps that can run in a normal web shell, stream through React Server Components, ship as static/SSR/SSG/ISR fragments, or become capability surfaces inside AI hosts through MCPApps-style metadata.
+PortaKit is the open runtime for composable applications. This repository contains the publishable SDK package, `@portakit/core`, the official docs app, and example applications that show how portable capabilities run across web shells, React Server Components, static fragments, iframes, browser agents, and MCP Apps-compatible AI hosts.
 
 ![Future-ready micro frontend architecture](docs/assets/arch_mf.png)
 
@@ -19,7 +19,7 @@ We already have strong tools such as single-spa and webpack Module Federation. T
 - MCPApps-style tools, resources, prompts, permissions, and event namespaces for AI-native surfaces.
 - Runtime error fallback and structured logging so one app cannot take down the shell.
 
-The long-term vision is simple: a micro app should be a portable capability surface. It can launch inside a browser shell, an enterprise portal, ChatGPT, Claude, or any future host that understands the same manifest and event contracts.
+The long-term vision is simple: an application feature should be a portable capability surface. It can launch inside a browser shell, an enterprise portal, ChatGPT, Claude, or any future host that understands the same manifest and event contracts.
 
 ## What Runs Today
 
@@ -85,35 +85,35 @@ The reusable runtime lives in `packages/platform-sdk`.
 Install the SDK with any major package manager:
 
 ```bash
-npm install @openmf/core
-pnpm add @openmf/core
-yarn add @openmf/core
-bun add @openmf/core
+npm install @portakit/core
+pnpm add @portakit/core
+yarn add @portakit/core
+bun add @portakit/core
 ```
 
-SDK entrypoints:
+SDK entry points:
 
-- `@openmf/core/client`: micro app helpers such as `defineMicroAppElement`, app event emission, and MCPApps event emission.
-- `@openmf/core/configurable-app`: unified, framework-agnostic app definition (`definePlatformApp`) for browser Custom Element mounting and auto-mcp iframe adapters.
-- `@openmf/core/configurable-app-server`: standalone Node.js server runners (`startPlatformAppServer`) and unified multi-app MCP gateways (`createUnifiedMcpServer`).
-- `@openmf/core/shell`: shell runtime helpers for registry resolution, HTML fragment fetches, observability, and client island mounting contracts.
-- `@openmf/core/next`: server-safe helpers and types for a Next.js shell.
-- `@openmf/core/registry`: injectable registry sources for inline, async, local, or remote JSON manifests.
-- `@openmf/core/runtime-state`: shared loading, ready, empty, error, and readiness helpers for shell renderers.
-- `@openmf/core/event-bus`: async browser event bus and MCP-oriented event names.
-- `@openmf/core/mcp-app`: MCP Apps bridge helpers, resource descriptors, and standalone HTML resource generation.
-- `@openmf/core/observability`: normalized error reporting and configurable loggers.
-- `@openmf/core/web-mcp`: browser-agent WebMCP tool registration helpers.
+- `@portakit/core/client`: capability helpers such as `defineMicroAppElement`, app event emission, and MCP Apps event emission.
+- `@portakit/core/configurable-app`: unified, framework-agnostic app definition (`definePlatformApp`) for browser Custom Element mounting and automatic MCP iframe adapters.
+- `@portakit/core/configurable-app-server`: standalone Node.js server runners (`startPlatformAppServer`) and unified multi-app MCP gateways (`createUnifiedMcpServer`).
+- `@portakit/core/shell`: shell runtime helpers for registry resolution, HTML fragment fetches, observability, and client island mounting contracts.
+- `@portakit/core/next`: server-safe helpers and types for a Next.js shell.
+- `@portakit/core/registry`: injectable registry sources for inline, async, local, or remote JSON manifests.
+- `@portakit/core/runtime-state`: shared loading, ready, empty, error, and readiness helpers for shell renderers.
+- `@portakit/core/event-bus`: async browser event bus and MCP-oriented event names.
+- `@portakit/core/mcp-app`: MCP Apps bridge helpers, resource descriptors, and standalone HTML resource generation.
+- `@portakit/core/observability`: normalized error reporting and configurable loggers.
+- `@portakit/core/web-mcp`: browser-agent WebMCP tool registration helpers.
 
 ## Shared Design System Without Module Federation
 
-This POC uses a shell-owned singleton design contract instead of Webpack Module Federation singletons. The shell imports `@micro-frontend/design-system/tokens.css` once at the root, and every micro app consumes the same `--omf-*` CSS variables at runtime. Framework apps can still keep their own rendering stack, but design tokens, theme, density, and brand decisions come from the platform contract.
+This prototype uses a shell-owned singleton design contract instead of Webpack Module Federation singletons. The shell imports `@portakit/design-system/tokens.css` once at the root, and every app capability consumes the same CSS variables at runtime. Framework apps can still keep their own rendering stack, but design tokens, theme, density, and brand decisions come from the platform contract.
 
 The design system package is importable:
 
 ```ts
-import '@micro-frontend/design-system/tokens.css'
-import { designSystemComponents, getDesignSystemComponentTag } from '@micro-frontend/design-system'
+import '@portakit/design-system/tokens.css'
+import { designSystemComponents, getDesignSystemComponentTag } from '@portakit/design-system'
 ```
 
 The runtime design-system remote also exposes shared Web Components such as `omf-platform-header` and `omf-platform-footer`, so shell teams can either import typed contracts or load shared UI at runtime.
@@ -130,7 +130,7 @@ The `Design System Contract` micro app demonstrates this model in the dashboard.
 Micro app wrapper example:
 
 ```ts
-import { defineMicroAppElement, emitMcpAppEvent } from '@openmf/core/client'
+import { defineMicroAppElement, emitMcpAppEvent } from '@portakit/core/client'
 
 defineMicroAppElement('micro-orders-app', {
   mount(host, context) {
@@ -145,9 +145,9 @@ defineMicroAppElement('micro-orders-app', {
 })
 ```
 
-## MCPApps Direction
+## MCP Apps Direction
 
-Each app can declare MCPApps-style capabilities:
+Each app can declare MCP Apps-style capabilities:
 
 - tools
 - resources
@@ -216,7 +216,7 @@ pnpm install
 pnpm dev:all
 ```
 
-Open the shell URL printed by Next, usually `http://localhost:3000`.
+Open the shell URL printed by the PortaKit dev launcher, by default `http://127.0.0.1:3001/dashboard`.
 
 ## Run With Docker Compose
 
@@ -243,7 +243,8 @@ This starts the shell and each micro app as a separately built service. The shel
 ```bash
 pnpm lint
 pnpm build
-pnpm --filter @openmf/core validate
+pnpm audit --prod
+pnpm --filter @portakit/core validate
 ```
 
 Verified locally:
@@ -284,7 +285,17 @@ docs/
 - [Quick Start](QUICKSTART.md)
 - [Deployment Guide](DEPLOYMENT.md)
 - [Publishing Plan](PUBLISHING.md)
+- [Roadmap](ROADMAP.md)
+- [Governance](GOVERNANCE.md)
+- [Support](SUPPORT.md)
+- [Security](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [2030 Architecture RFC](rfcs/0001-vision.md)
 - [MVP Summary](POC_SUMMARY.md)
+
+## Community and Governance
+
+PortaKit is maintainer-led during the `0.x` phase. Larger architecture, API, security, or governance changes should go through RFCs in `rfcs/`. The project follows the Code of Conduct, documents supported security reporting paths, and uses GitHub issues and pull requests for public collaboration.
 
 ## Production Direction
 

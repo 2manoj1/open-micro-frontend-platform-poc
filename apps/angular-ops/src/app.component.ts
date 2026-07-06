@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { emitMicroAppEvent } from '@openmf/core/client';
+import { emitMicroAppEvent } from '@portakit/core/client';
 
 interface OperationSignal {
   label: string;

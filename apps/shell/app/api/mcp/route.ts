@@ -1,4 +1,4 @@
-import { createUnifiedMcpServer, executeMcpMessage } from '@openmf/core/configurable-app-server';
+import { createUnifiedMcpServer, executeMcpMessage } from '@portakit/core/configurable-app-server';
 import { getMicroApps } from '@/lib/micro-apps';
 import { getPublicRequestOrigin } from '@/lib/request-origin';
 
@@ -10,7 +10,7 @@ export async function GET(request: Request) {
 
   return Response.json({
     status: 'online',
-    message: 'Open Micro Platform Unified MCP Server Gateway is running',
+    message: 'PortaKit Unified MCP Server Gateway is running',
     shellOrigin: origin,
     appsCount: apps.length,
     appsList: apps.map(app => app.id),
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const apps = await getMicroApps();
     
-    const serverName = 'open-micro-platform-shell-gateway';
+    const serverName = 'portakit-shell-gateway';
     const server = createUnifiedMcpServer(apps, serverName);
     const response = await executeMcpMessage(server, body);
     

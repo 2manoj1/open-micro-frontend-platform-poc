@@ -57,7 +57,7 @@ cloudflared tunnel login
 Create a named tunnel:
 
 ```bash
-cloudflared tunnel create open-micro-platform-mcp
+cloudflared tunnel create portakit-mcp
 ```
 
 Update `cloudflare/mcp-apps-tunnel.yml` if Cloudflare created a credentials file with a UUID filename. The `tunnel:` value can be the tunnel name or UUID.
@@ -65,7 +65,7 @@ Update `cloudflare/mcp-apps-tunnel.yml` if Cloudflare created a credentials file
 Create DNS routes:
 
 ```bash
-cloudflared tunnel route dns open-micro-platform-mcp ai-assistant.manojmukherjee.co.in
+cloudflared tunnel route dns portakit-mcp ai-assistant.manojmukherjee.co.in
 ```
 
 Run the tunnel:

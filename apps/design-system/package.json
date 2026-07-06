@@ -1,5 +1,5 @@
 {
-  "name": "@micro-frontend/design-system-app",
+  "name": "@portakit/design-system-app",
   "version": "1.0.0",
   "description": "Design System Contract Micro App",
   "type": "module",
@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@micro-frontend/design-system": "workspace:*",
-    "@openmf/core": "workspace:*"
+    "@portakit/design-system": "workspace:*",
+    "@portakit/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "6.0.3",

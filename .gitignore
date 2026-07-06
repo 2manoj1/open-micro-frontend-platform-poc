@@ -13,4 +13,9 @@ __v0_jsx-dev-runtime.ts
 node_modules
 .next/
 dist/
+coverage/
+*.tsbuildinfo
+package-lock.json
+tools/platform-e2e/reports/
+tools/platform-e2e/screenshots/
 .DS_Store

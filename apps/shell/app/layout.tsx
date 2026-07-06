@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
-import '@micro-frontend/design-system/tokens.css'
+import '@portakit/design-system/tokens.css'
 import './globals.css'
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Micro Frontend Platform',
+  title: 'PortaKit',
   description: 'Future-Ready Super App Shell + Self-Deployable Micro Apps',
   icons: {
     icon: '/icon.svg',

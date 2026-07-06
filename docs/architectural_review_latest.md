@@ -1,6 +1,6 @@
-# Critical Architectural Review: Open Micro Frontend Platform (OpenMF)
+# Critical Architectural Review: PortaKit (PortaKit)
 
-This document provides an honest, critical evaluation of the OpenMF platform's vision, current architecture, product-market fit, and future roadmap. As requested, this review highlights risks, hidden complexities, and structural trade-offs rather than merely validating the proposed design.
+This document provides an honest, critical evaluation of the PortaKit platform's vision, current architecture, product-market fit, and future roadmap. As requested, this review highlights risks, hidden complexities, and structural trade-offs rather than merely validating the proposed design.
 
 ---
 
@@ -19,7 +19,7 @@ The vision sits at the intersection of two distinct architectural trends:
 
 ## 2. Competitive Landscape
 
-| Capability | Webpack Module Federation | Single-SPA | Piral | MCP Apps SDK (Raw) | **OpenMF (This Project)** |
+| Capability | Webpack Module Federation | Single-SPA | Piral | MCP Apps SDK (Raw) | **PortaKit (This Project)** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Bundler Dependency** | High (Webpack/Rspack) | Low | Low | None | **None (Standards-first)** |
 | **Isomorphic Rendering** | Difficult (SSR/RSC) | CSR-centric | CSR-centric | N/A (Iframe only) | **Native (SSR/RSC/ISR/CSR)** |
@@ -27,7 +27,7 @@ The vision sits at the intersection of two distinct architectural trends:
 | **AI Host Integration** | None | None | None | High | **Unified Shell & App MCP** |
 | **Isolation Boundary** | Low (JS Context) | Low (JS Context) | Low | High (Sandbox) | **Configurable (Custom Element/Iframe)** |
 
-### Genuinely Innovative Elements in OpenMF
+### Genuinely Innovative Elements in PortaKit
 1. **Isomorphic App Declarations**: The ability to write a single app definition that executes as a Custom Element in a browser shell, runs standalone as a self-hosting Node server, or connects natively as an MCP App inside Claude or ChatGPT.
 2. **The Shell as a Unified MCP Gateway**: Turning the Next.js shell itself into an MCP server. Instead of connecting 20 separate subdomains to Claude, an enterprise connects the shell `/api/mcp` endpoint, exposing the entire application ecosystem with unified routing.
 3. **Multi-Rendering Support**: Bridging Server-Side HTML fragment streaming (RSC/SSR) and Client-Side dynamic islands (Web Components/Iframes) under a single SDK interface.
@@ -38,7 +38,7 @@ The vision sits at the intersection of two distinct architectural trends:
 
 ```mermaid
 mindmap
-  root((OpenMF SWOT))
+  root((PortaKit SWOT))
     Strengths
       Loose Build Coupling
       Unified MCP Gateway
@@ -116,7 +116,7 @@ mindmap
 ### CTO Evaluation: Invest or Pass?
 > **Decision: Invest with Scope Limitations.**
 >
-> **Rationale**: Do not build the "OpenMF Platform" as a general-purpose frontend tool (Module Federation is already too established for standard CSR). Instead, invest in OpenMF specifically as an **Enterprise AI Agent UI Delivery Platform**. The value proposition of converting existing micro-frontends into secure, self-hosting, pluggable MCP UI elements is highly differentiated and solves a new, urgent enterprise problem.
+> **Rationale**: Do not build the "PortaKit Platform" as a general-purpose frontend tool (Module Federation is already too established for standard CSR). Instead, invest in PortaKit specifically as an **Enterprise AI Agent UI Delivery Platform**. The value proposition of converting existing micro-frontends into secure, self-hosting, pluggable MCP UI elements is highly differentiated and solves a new, urgent enterprise problem.
 
 ---
 
@@ -124,7 +124,7 @@ mindmap
 
 ```mermaid
 gantt
-    title OpenMF 12-Month Implementation Roadmap
+    title PortaKit 12-Month Implementation Roadmap
     dateFormat  YYYY-MM-DD
     section Phase 1 (Q1)
     Security & Shared Deps      :active, 2026-06-01, 90d
@@ -158,7 +158,7 @@ gantt
 ### Quarter 4: Developer Ecosystem & Edge Optimization
 * **Core Goal**: Scale adoption.
 * **Milestones**:
-  * Create CLI tool `create-openmf-app` with presets for React, Vue, Angular, and Next.js.
+  * Create CLI tool `create-portakit-app` with presets for React, Vue, Angular, and Next.js.
   * Implement Edge-side HTML streaming: Streaming micro-app HTML fragments via Cloudflare Workers directly into RSC streams.
 
 ---
@@ -166,7 +166,7 @@ gantt
 ## 7. Open Source & Positioning Strategy
 
 ### Market Positioning Statement
-> **"OpenMF is the framework-neutral, AI-native micro frontend platform. It enables teams to build portable web applications that run seamlessly in a traditional web shell or inside AI agent streams (ChatGPT, Claude) using standard browser contracts."**
+> **"PortaKit is the framework-neutral, AI-native micro frontend platform. It enables teams to build portable web applications that run seamlessly in a traditional web shell or inside AI agent streams (ChatGPT, Claude) using standard browser contracts."**
 
 ### Contributor Attraction Strategy
 1. **Target the "Module Federation Exhaustion" group**: Developers who are tired of complex webpack config alignments and want a standards-first (ESM + Custom Elements) MFE platform.

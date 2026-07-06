@@ -1,10 +1,10 @@
 # Security Policy
 
-Security and privacy are top priorities for OpenMF.
+Security and privacy are top priorities for PortaKit.
 
 ## Supported Versions
 
-OpenMF is currently in the `0.x` experimental line. Security fixes target the latest published `0.x` release and the `main` branch.
+PortaKit is currently in the `0.x` experimental line. Security fixes target the latest published `0.x` release and the `main` branch.
 
 ## Reporting a Vulnerability
 
@@ -24,7 +24,7 @@ We aim to acknowledge reports within 72 hours and will coordinate disclosure tim
 
 ## Security Boundaries
 
-OpenMF loads independently deployed browser code. Treat every remote app, manifest, HTML fragment, iframe, tool, resource, and prompt as a trust decision.
+PortaKit loads independently deployed browser code. Treat every remote app, manifest, HTML fragment, iframe, tool, resource, and prompt as a trust decision.
 
 Recommended production controls:
 
@@ -46,9 +46,9 @@ Before publishing or deploying:
 pnpm install --frozen-lockfile
 pnpm lint
 pnpm build
-pnpm --filter @openmf/core validate
+pnpm --filter @portakit/core validate
 pnpm audit
 ```
 
-`pnpm audit` can produce ecosystem noise, so triage findings by exploitability, runtime reachability, and whether the affected dependency ships in `@openmf/core`.
+`pnpm audit` can produce ecosystem noise, so triage findings by exploitability, runtime reachability, and whether the affected dependency ships in `@portakit/core`.
 

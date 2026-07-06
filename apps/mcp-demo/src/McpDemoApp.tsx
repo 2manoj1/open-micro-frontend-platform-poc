@@ -5,7 +5,7 @@ import {
   emitMcpAppEvent,
   initializeMcpAppBridge,
   type OfficialMcpAppRuntime,
-} from '@openmf/core/client';
+} from '@portakit/core/client';
 
 type DemoPhase = 'idle' | 'running' | 'done' | 'error';
 type RuntimePath = 'mcp-host-model' | 'mcp-host-tool' | 'host-message' | 'server-api' | 'local-demo';

@@ -5,8 +5,8 @@ import {
   RESOURCE_MIME_TYPE,
   registerAppResource,
   registerAppTool,
-} from '@openmf/core/mcp-standard';
-import { createMcpAppHtml } from '@openmf/core/mcp-app';
+} from '@portakit/core/mcp-standard';
+import { createMcpAppHtml } from '@portakit/core/mcp-app';
 import { z } from 'zod';
 
 const PORT = Number(process.env.PORT ?? process.env.MCP_APPS_SERVER_PORT ?? 8787);
@@ -35,7 +35,7 @@ async function main() {
       if (request.method === 'GET' && url.pathname === '/healthz') {
         sendJson(response, 200, {
           ok: true,
-          name: '@micro-frontend/mcp-apps-server',
+          name: '@portakit/mcp-apps-server',
           mcpPath: MCP_PATH,
           profiledPaths: {
             portable: MCP_PATH,
@@ -211,7 +211,7 @@ async function main() {
 function createOpenMicroPlatformServer(apps, hostProfile, mcpPath, requestedResourceUri) {
   const server = new McpServer(
     {
-      name: 'open-micro-platform-mcp-apps',
+      name: 'portakit-mcp-apps',
       version: '0.1.0',
     },
     {
@@ -231,8 +231,8 @@ function createOpenMicroPlatformServer(apps, hostProfile, mcpPath, requestedReso
   server.registerTool(
     'list_open_micro_apps',
     {
-      title: 'List Open Micro Platform MCP Apps',
-      description: 'List micro apps currently exposed as MCP Apps from the Open Micro Platform registry.',
+      title: 'List PortaKit MCP Apps',
+      description: 'List micro apps currently exposed as MCP Apps from the PortaKit registry.',
       inputSchema: {},
     },
     async () => ({
@@ -535,7 +535,7 @@ async function callOpenAi(prompt, context) {
       input: [
         {
           role: 'system',
-          content: 'You are the Open Micro Platform AI Assistant. Return concise operational guidance.',
+          content: 'You are the PortaKit AI Assistant. Return concise operational guidance.',
         },
         {
           role: 'user',
@@ -562,7 +562,7 @@ async function callAnthropic(prompt, context) {
     body: JSON.stringify({
       model: process.env.AI_ASSISTANT_ANTHROPIC_MODEL,
       max_tokens: 320,
-      system: 'You are the Open Micro Platform AI Assistant. Return concise operational guidance.',
+      system: 'You are the PortaKit AI Assistant. Return concise operational guidance.',
       messages: [
         {
           role: 'user',
@@ -592,7 +592,7 @@ async function callGemini(prompt, context) {
             role: 'user',
             parts: [
               {
-                text: `You are the Open Micro Platform AI Assistant. Context: ${context}\n\nQuestion: ${prompt}`,
+                text: `You are the PortaKit AI Assistant. Context: ${context}\n\nQuestion: ${prompt}`,
               },
             ],
           },
@@ -673,12 +673,12 @@ function toMcpServerApp(app) {
   const csp = ui.csp ?? {};
   const connectDomains = normalizeDomains(csp.connect_domains ?? csp.connectDomains, SHELL_ORIGIN);
   const resourceDomains = normalizeDomains(csp.resource_domains ?? csp.resourceDomains, SHELL_ORIGIN);
+  const assetOrigins = collectAssetOrigins(csp);
   const appPublicOrigin = process.env[`MCP_APP_${toEnvKey(app.id)}_PUBLIC_ORIGIN`]
     ? trimTrailingSlash(process.env[`MCP_APP_${toEnvKey(app.id)}_PUBLIC_ORIGIN`])
     : app.app?.runtime?.type === 'html-fragment'
       ? PUBLIC_SHELL_ORIGIN
-      : getPublicAppOrigin(app.id);
-  const assetOrigins = collectAssetOrigins(csp);
+      : getPublicAppOrigin(app.id, assetOrigins);
   const publicConnectDomains = toPublicDomains(connectDomains, appPublicOrigin, assetOrigins);
   const publicResourceDomains = toPublicDomains(resourceDomains, appPublicOrigin, assetOrigins);
   const manifest = app.app
@@ -768,10 +768,27 @@ function makePublicResourceUrl(appId) {
   return `${PUBLIC_MCP_ORIGIN}/apps/${appId}/resource`;
 }
 
-function getPublicAppOrigin(appId) {
+function getPublicAppOrigin(appId, assetOrigins = []) {
   const explicit = process.env[`MCP_APP_${toEnvKey(appId)}_PUBLIC_ORIGIN`];
   if (explicit) return trimTrailingSlash(explicit);
+  if (isLocalOrigin(PUBLIC_MCP_ORIGIN)) {
+    const localAssetOrigin = assetOrigins.find(
+      (origin) => isLocalOrigin(origin) && origin !== SHELL_ORIGIN && origin !== PUBLIC_SHELL_ORIGIN
+    );
+    if (localAssetOrigin) return localAssetOrigin;
+    const localFallbackOrigin = assetOrigins.find((origin) => isLocalOrigin(origin));
+    if (localFallbackOrigin) return localFallbackOrigin;
+  }
   return `${PUBLIC_APP_PROTOCOL}://${appId}.${PUBLIC_APP_BASE_DOMAIN}`;
+}
+
+function isLocalOrigin(value) {
+  try {
+    const hostname = new URL(value).hostname;
+    return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1';
+  } catch {
+    return false;
+  }
 }
 
 function getMcpUiDomain(appId, appPublicOrigin, hostProfile) {

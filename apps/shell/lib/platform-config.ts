@@ -1,4 +1,4 @@
-import type { MicroAppFramework, MicroAppRenderingMode, MicroAppRuntime, MicroAppStatus } from '@openmf/core'
+import type { MicroAppFramework, MicroAppRenderingMode, MicroAppRuntime, MicroAppStatus } from '@portakit/core'
 
 export interface ShellPlatformConfig {
   shellName: string
@@ -43,7 +43,7 @@ const localRuntimeMode =
 const useBundledLocalApps = localRuntimeMode !== 'dev'
 
 export const shellPlatformConfig: ShellPlatformConfig = {
-  shellName: process.env.NEXT_PUBLIC_PLATFORM_SHELL_NAME ?? 'Open Micro Platform',
+  shellName: process.env.NEXT_PUBLIC_PLATFORM_SHELL_NAME ?? 'PortaKit',
   registryUrl: process.env.MICRO_APP_REGISTRY_URL,
   registryRevalidateSeconds: readNumber(process.env.MICRO_APP_REGISTRY_REVALIDATE_SECONDS, 60),
   errorLogEndpoint: process.env.NEXT_PUBLIC_MICRO_APP_ERROR_ENDPOINT ?? '/api/micro-app-errors',

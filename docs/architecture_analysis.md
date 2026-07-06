@@ -1,6 +1,6 @@
-# Future-Ready Micro Frontend Platform Architecture (2026)
+# Future-Ready PortaKit Architecture (2026)
 
-This document provides a comprehensive technical analysis of the **Open Micro Frontend Platform POC**. It examines the underlying architecture, the framework-neutral design system, the dynamic loading mechanism, asynchronous event-driven communication, error isolation strategies, and its unique integration with the **Model Context Protocol (MCP)** for AI-native execution.
+This document provides a comprehensive technical analysis of the **PortaKit POC**. It examines the underlying architecture, the framework-neutral design system, the dynamic loading mechanism, asynchronous event-driven communication, error isolation strategies, and its unique integration with the **Model Context Protocol (MCP)** for AI-native execution.
 
 ---
 
@@ -18,7 +18,7 @@ graph TD
         IframeRender[Iframe Renderer]
     end
 
-    subgraph Platform SDK [@openmf/core]
+    subgraph Platform SDK [@portakit/core]
         ClientSDK[client.ts / web-component wrappers]
         ShellSDK[shell.ts / loader & state machine]
         EventBus[event-bus.ts / CustomEvent fabric]
@@ -58,20 +58,20 @@ graph TD
 
 ---
 
-## 📦 2. Platform SDK Structure (`@openmf/core`)
+## 📦 2. Platform SDK Structure (`@portakit/core`)
 
 The SDK is packaged under `packages/platform-sdk` and exposes specialized subpaths depending on the consumer role (shell vs. client app):
 
 | Subpath Entrypoint | Primary Responsibility | Key APIs |
 | :--- | :--- | :--- |
-| `@openmf/core/client` | Micro app initialization, registration, and communication. | `defineMicroAppElement()`, `emitMcpAppEvent()`, `registerWebMcpTool()`, `connectOfficialMcpAppRuntime()` |
-| `@openmf/core/shell` | Client-side mounting orchestration, style management, and readiness checks. | `mountMicroApp()`, `waitForMicroAppReady()` |
-| `@openmf/core/next` | Server-safe Next.js helpers, server rendering types. | Server-safe Next configuration transpilation setups |
-| `@openmf/core/registry` | Centralized registry fetching, injectable resolvers, and schema validation. | `resolveMicroAppRegistry()`, `createMicroAppRegistry()`, `validateMicroAppConfig()` |
-| `@openmf/core/event-bus` | Platform-wide event broker. | `eventBus` (global singleton), `PlatformEvents` |
-| `@openmf/core/mcp-app` | Bridge communication with external AI hosts. | `createMcpAppBridge()`, `createMcpAppHtml()`, `createMcpAppResourceDescriptor()` |
-| `@openmf/core/runtime-state` | Multi-phase loading state indicators. | `createMicroAppRuntimeState()`, `isMicroAppRuntimeBusy()` |
-| `@openmf/core/observability` | Normalized error capturing and logging interfaces. | `reportMicroAppError()`, `createFetchLogger()` |
+| `@portakit/core/client` | Micro app initialization, registration, and communication. | `defineMicroAppElement()`, `emitMcpAppEvent()`, `registerWebMcpTool()`, `connectOfficialMcpAppRuntime()` |
+| `@portakit/core/shell` | Client-side mounting orchestration, style management, and readiness checks. | `mountMicroApp()`, `waitForMicroAppReady()` |
+| `@portakit/core/next` | Server-safe Next.js helpers, server rendering types. | Server-safe Next configuration transpilation setups |
+| `@portakit/core/registry` | Centralized registry fetching, injectable resolvers, and schema validation. | `resolveMicroAppRegistry()`, `createMicroAppRegistry()`, `validateMicroAppConfig()` |
+| `@portakit/core/event-bus` | Platform-wide event broker. | `eventBus` (global singleton), `PlatformEvents` |
+| `@portakit/core/mcp-app` | Bridge communication with external AI hosts. | `createMcpAppBridge()`, `createMcpAppHtml()`, `createMcpAppResourceDescriptor()` |
+| `@portakit/core/runtime-state` | Multi-phase loading state indicators. | `createMicroAppRuntimeState()`, `isMicroAppRuntimeBusy()` |
+| `@portakit/core/observability` | Normalized error capturing and logging interfaces. | `reportMicroAppError()`, `createFetchLogger()` |
 
 ---
 
@@ -84,7 +84,7 @@ The platform supports four different micro app runtime models, selected via the 
 * **How it works**: The shell loads the ESM entrypoint, which registers a custom element (e.g., `<micro-billing-app>`). The shell creates the element, sets attributes (`data-tenant`, `data-version`, etc.), and appends it to the DOM.
 * **SDK Helper**: 
   ```ts
-  import { defineMicroAppElement } from '@openmf/core/client';
+  import { defineMicroAppElement } from '@portakit/core/client';
   
   defineMicroAppElement('micro-customer-app', {
     mount(host, context) {
@@ -127,7 +127,7 @@ The platform supports four different micro app runtime models, selected via the 
 Communication inside the platform is built on an **event-driven, async architecture** using browser-native `CustomEvent` dispatching. Apps do not import code or share mutable business state.
 
 ```typescript
-import { eventBus, PlatformEvents } from '@openmf/core/event-bus';
+import { eventBus, PlatformEvents } from '@portakit/core/event-bus';
 
 // 1. App-to-App / App-to-Shell publishing
 eventBus.emit(PlatformEvents.SHOW_NOTIFICATION, 'billing-app', {
@@ -195,7 +195,7 @@ To demonstrate the extensible nature of the SDK, here is a step-by-step guide fo
 Create a new directory `apps/orders/` and add a `package.json` matching the workspace:
 ```json
 {
-  "name": "@micro-frontend/orders-app",
+  "name": "@portakit/orders-app",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -207,7 +207,7 @@ Create a new directory `apps/orders/` and add a `package.json` matching the work
   "dependencies": {
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "@openmf/core": "workspace:*"
+    "@portakit/core": "workspace:*"
   },
   "devDependencies": {
     "vite": "8.0.16"
@@ -239,7 +239,7 @@ Use the SDK client wrapper to register the app:
 ```tsx
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { defineMicroAppElement } from '@openmf/core/client';
+import { defineMicroAppElement } from '@portakit/core/client';
 import { OrdersDashboard } from './OrdersDashboard';
 import './app.css';
 
@@ -281,7 +281,7 @@ Provide the platform metadata contract:
 ```
 
 ### Step 5: Register the App in the Shell Registry
-Add the new metadata definition to the static configurations in [platform-config.ts](file:///Users/apple/Downloads/micro-frontend-platform-poc/apps/shell/lib/platform-config.ts):
+Add the new metadata definition to the static configurations in [platform-config.ts](file:///Users/apple/Downloads/portakit/apps/shell/lib/platform-config.ts):
 ```ts
 // 1. Add port mapping to localAppOrigins / localAppEntryPaths
 orders: process.env.NEXT_PUBLIC_ORDERS_APP_ORIGIN ?? 'http://127.0.0.1:5181'
@@ -317,7 +317,7 @@ Run `pnpm install` and `pnpm dev:all` to see your new micro app rendered, dynami
 ## 🚀 8. Verification Results
 
 This setup was verified locally with the following outcomes:
-* **Production Build Integrity**: `pnpm build` successfully compiles all modules, including Next.js, the shared `@openmf/core` platform SDK, and all micro apps (React, Vue, Angular, Design-System).
+* **Production Build Integrity**: `pnpm build` successfully compiles all modules, including Next.js, the shared `@portakit/core` platform SDK, and all micro apps (React, Vue, Angular, Design-System).
 * **Workspace Lints**: `pnpm lint` yields zero type errors across all packages.
 * **E2E Playwright Sweep**: All 12 dynamic routes (including custom element mount points for React, Vue, Angular, static HTML fragments, and dashboard views) loaded and completed successfully within screenshots suite tests:
   ```text

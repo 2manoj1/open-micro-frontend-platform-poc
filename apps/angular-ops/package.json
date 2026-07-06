@@ -1,5 +1,5 @@
 {
-  "name": "@micro-frontend/angular-ops-app",
+  "name": "@portakit/angular-ops-app",
   "version": "1.0.0",
   "description": "Angular Operations Micro App",
   "type": "module",
@@ -15,7 +15,7 @@
     "@angular/core": "22.0.2",
     "@angular/elements": "22.0.2",
     "@angular/platform-browser": "22.0.2",
-    "@openmf/core": "workspace:*",
+    "@portakit/core": "workspace:*",
     "rxjs": "7.8.2",
     "tslib": "2.8.1",
     "zone.js": "0.16.2"

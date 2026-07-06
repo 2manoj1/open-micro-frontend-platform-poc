@@ -1,12 +1,14 @@
 {
-  "name": "@openmf/core",
+  "name": "@portakit/core",
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "Framework-neutral micro frontend runtime SDK for shell and self-deployable micro apps",
+  "description": "Browser-native runtime SDK for portable app capabilities",
   "keywords": [
-    "micro-frontend",
-    "micro-frontends",
+    "app-capabilities",
+    "runtime-composition",
+    "manifest",
+    "manifest-registry",
     "web-components",
     "nextjs",
     "rsc",
@@ -14,18 +16,19 @@
     "mcpapps",
     "event-bus",
     "module-federation-alternative",
-    "frontend-platform"
+    "frontend-platform",
+    "micro-frontend"
   ],
   "author": "Manoj Mukherjee",
   "license": "MIT",
-  "homepage": "https://github.com/2manoj1/open-micro-frontend-platform-poc#readme",
+  "homepage": "https://github.com/2manoj1/open-portakit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/2manoj1/open-micro-frontend-platform-poc.git",
+    "url": "git+https://github.com/2manoj1/open-portakit.git",
     "directory": "packages/platform-sdk"
   },
   "bugs": {
-    "url": "https://github.com/2manoj1/open-micro-frontend-platform-poc/issues"
+    "url": "https://github.com/2manoj1/open-portakit/issues"
   },
   "sideEffects": false,
   "files": [

@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { definePlatformApp } from '@openmf/core/configurable-app';
+import { definePlatformApp } from '@portakit/core/configurable-app';
 import { CustomerApp } from './CustomerApp';
 import './app.css';
 

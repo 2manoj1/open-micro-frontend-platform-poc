@@ -1,6 +1,6 @@
 # Code of Conduct
 
-OpenMF follows the Contributor Covenant Code of Conduct, version 2.1.
+PortaKit follows the Contributor Covenant Code of Conduct, version 2.1.
 
 ## Our Pledge
 

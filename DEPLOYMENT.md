@@ -7,6 +7,20 @@ This repo supports two showcase paths:
 
 ## Docker Compose or Podman Compose
 
+Guided production demo:
+
+```bash
+pnpm demo --mode prod
+```
+
+This runs the Podman stack, checks local production URLs, then starts the Cloudflare named tunnel for:
+
+- `https://shell.manojmukherjee.co.in/dashboard`
+- `https://ai-assistant.manojmukherjee.co.in/mcp`
+- `https://mcp-demo.manojmukherjee.co.in`
+
+Use `pnpm mcp:check` after the tunnel is connected to verify the public MCP endpoints and MCP Apps resources.
+
 Build and start everything:
 
 ```bash
@@ -70,6 +84,12 @@ Follow logs:
 pnpm podman:logs
 ```
 
+Check a running local production stack before exposing it publicly:
+
+```bash
+pnpm prod:check:local
+```
+
 The compose file intentionally uses browser-reachable `localhost` remote origins because the shell sends ESM URLs to the user's browser. Container service names such as `http://billing:5174` are useful for server-to-server calls, but browser runtime imports need public URLs.
 
 Podman note: this compose file avoids Docker-only extensions and runs as plain OCI containers. On macOS, make sure your Podman machine is running before starting the stack:
@@ -91,7 +111,7 @@ The root `vercel.json` builds the SDK and the shell:
 
 ```json
 {
-  "buildCommand": "pnpm --filter @openmf/core build && pnpm --filter @micro-frontend/shell build",
+  "buildCommand": "pnpm --filter @portakit/core build && pnpm --filter @portakit/shell build",
   "outputDirectory": "apps/shell/.next"
 }
 ```

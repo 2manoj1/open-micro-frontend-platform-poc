@@ -1,4 +1,4 @@
-import { startPlatformAppServer } from '@openmf/core/configurable-app-server';
+import { startPlatformAppServer } from '@portakit/core/configurable-app-server';
 import { z } from 'zod';
 
 const serverConfig = {

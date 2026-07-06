@@ -1,5 +1,5 @@
-import { designSystemContract } from '@micro-frontend/design-system';
-import { defineMicroAppElement, emitMicroAppEvent } from '@openmf/core/client';
+import { designSystemContract } from '@portakit/design-system';
+import { defineMicroAppElement, emitMicroAppEvent } from '@portakit/core/client';
 import './app.css';
 
 const tagName = 'micro-design-system-app';
@@ -81,7 +81,7 @@ class OmfPlatformHeader extends HTMLElement {
   }
 
   private render(): void {
-    const shellName = this.getAttribute('shell-name') ?? 'Open Micro Platform';
+    const shellName = this.getAttribute('shell-name') ?? 'PortaKit';
     const active = this.getAttribute('active') ?? 'composition';
 
     this.innerHTML = `
@@ -116,7 +116,7 @@ class OmfPlatformFooter extends HTMLElement {
   }
 
   private render(): void {
-    const shellName = this.getAttribute('shell-name') ?? 'Open Micro Platform';
+    const shellName = this.getAttribute('shell-name') ?? 'PortaKit';
     this.innerHTML = `
       <footer class="omf-runtime-footer">
         <span>${shellName}</span>

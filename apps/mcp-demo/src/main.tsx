@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { defineMicroAppElement } from '@openmf/core/client';
+import { defineMicroAppElement } from '@portakit/core/client';
 import { McpDemoApp } from './McpDemoApp';
 import './app.css';
 

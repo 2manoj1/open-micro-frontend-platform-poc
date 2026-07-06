@@ -1,4 +1,4 @@
-import { createMcpAppHtml } from '@openmf/core'
+import { createMcpAppHtml } from '@portakit/core'
 import { getMicroApp, resolveRelativeAppUrls } from '@/lib/micro-apps'
 import { getPublicRequestOrigin } from '@/lib/request-origin'
 

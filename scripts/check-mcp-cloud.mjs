@@ -77,6 +77,18 @@ await runCheck('all public app assets load', async () => {
   const failures = [];
 
   for (const app of apps) {
+    if (allowLocalhost) {
+      const urls = getRuntimeAssetUrls(app);
+      for (const url of urls) {
+        try {
+          await assertHttpOk(withCacheBuster(url));
+        } catch (error) {
+          failures.push(`${app.id}/${url}: ${error.message}`);
+        }
+      }
+      continue;
+    }
+
     const files = assetChecks.get(app.id);
     if (!files) continue;
 
@@ -84,7 +96,7 @@ await runCheck('all public app assets load', async () => {
     for (const file of files) {
       const url = new URL(`/${file}`, origin).toString();
       try {
-        await assertHttpOk(`${url}?check=${Date.now()}`);
+        await assertHttpOk(withCacheBuster(url));
       } catch (error) {
         failures.push(`${app.id}/${file}: ${error.message}`);
       }
@@ -95,7 +107,17 @@ await runCheck('all public app assets load', async () => {
 });
 
 await runCheck('mcp-demo resource uses public asset URLs', async () => {
-  const html = await getText(`${base}/apps/mcp-demo/resource?check=${Date.now()}`);
+  const appsBody = await getJson(`${base}/apps`);
+  const mcpDemo = appsBody.apps?.find((app) => app.id === 'mcp-demo');
+  const html = await getText(withCacheBuster(`${base}/apps/mcp-demo/resource`));
+
+  if (allowLocalhost && mcpDemo) {
+    for (const url of getRuntimeAssetUrls(mcpDemo)) {
+      assert(html.includes(url), `resource does not reference local MCP demo asset: ${url}`);
+    }
+    return;
+  }
+
   assert(
     acceptedResourceOrigins.some((origin) => html.includes(`${origin}/mcp-demo-app.js`)),
     `resource does not reference MCP demo JS from: ${acceptedResourceOrigins.join(', ')}`,
@@ -114,9 +136,19 @@ await runCheck('mcp-demo resource uses public asset URLs', async () => {
 });
 
 await runCheck('mcp-demo public assets load', async () => {
-  await assertHttpOk(`${mcpDemoOrigin}/manifest.json?check=${Date.now()}`);
-  await assertHttpOk(`${mcpDemoOrigin}/mcp-demo-app.js?check=${Date.now()}`);
-  await assertHttpOk(`${mcpDemoOrigin}/mcp-demo-app.css?check=${Date.now()}`);
+  if (allowLocalhost) {
+    const body = await getJson(`${base}/apps`);
+    const mcpDemo = body.apps?.find((app) => app.id === 'mcp-demo');
+    assert(mcpDemo, 'mcp-demo was not returned from /apps');
+    for (const url of getRuntimeAssetUrls(mcpDemo)) {
+      await assertHttpOk(withCacheBuster(url));
+    }
+    return;
+  }
+
+  await assertHttpOk(withCacheBuster(`${mcpDemoOrigin}/manifest.json`));
+  await assertHttpOk(withCacheBuster(`${mcpDemoOrigin}/mcp-demo-app.js`));
+  await assertHttpOk(withCacheBuster(`${mcpDemoOrigin}/mcp-demo-app.css`));
 });
 
 for (const path of mcpPaths) {
@@ -182,7 +214,7 @@ async function postInitialize(url) {
         protocolVersion: '2025-06-18',
         capabilities: {},
         clientInfo: {
-          name: 'open-micro-platform-check',
+          name: 'portakit-check',
           version: '1.0.0',
         },
       },
@@ -190,6 +222,24 @@ async function postInitialize(url) {
   });
   assert(response.ok, `${url} returned ${response.status}`);
   return response.text();
+}
+
+function getRuntimeAssetUrls(app) {
+  return dedupe(
+    [
+      app.manifest?.manifestUrl,
+      app.manifest?.entryUrl,
+      app.manifest?.url,
+      ...(Array.isArray(app.manifest?.styleUrls) ? app.manifest.styleUrls : []),
+      app.manifest?.runtime?.url,
+    ].filter((url) => typeof url === 'string' && /^https?:\/\//.test(url)),
+  );
+}
+
+function withCacheBuster(url) {
+  const parsed = new URL(url);
+  parsed.searchParams.set('check', String(Date.now()));
+  return parsed.toString();
 }
 
 async function fetchWithDnsFallback(url, options = {}) {
@@ -280,6 +330,10 @@ function parseArgs(rawArgs) {
 
 function trimTrailingSlash(value) {
   return String(value).replace(/\/+$/, '');
+}
+
+function dedupe(values) {
+  return [...new Set(values)];
 }
 
 function assert(condition, message) {

@@ -4,7 +4,7 @@ The SDK is structurally ready to publish, but treat the first public release as 
 
 ## Current Package
 
-- Package: `@openmf/core`
+- Package: `@portakit/core`
 - Source: `packages/platform-sdk`
 - Output: `dist`
 - Format: ESM
@@ -13,28 +13,38 @@ The SDK is structurally ready to publish, but treat the first public release as 
 
 ## Prepublish Checklist
 
-1. Choose the final package name and npm scope.
+1. Confirm npm scope ownership for `@portakit`.
 2. Confirm `author`, `repository`, `bugs`, and `homepage` in `packages/platform-sdk/package.json`.
-3. Confirm CI passes for `pnpm lint`, `pnpm build`, and `pnpm --filter @openmf/core validate`.
-4. Add unit tests for registry resolution, event bus behavior, and error reporting.
-5. Add browser integration tests for Web Component, ESM module, HTML fragment, and iframe remotes.
-6. Review `SECURITY.md` for allowed origins, CSP, trusted HTML fragments, signed manifests, and disclosure process.
-7. Decide whether `0.x` APIs are experimental or semver-stable.
-8. Run `pnpm --filter @openmf/core validate`.
-9. Run `pnpm --filter @openmf/core publish --access public`.
-10. For CI releases, prefer npm trusted publishing or `npm publish --provenance` after the package scope is configured.
+3. Confirm CI passes for `pnpm lint`, `pnpm build`, `pnpm audit --prod`, and `pnpm --filter @portakit/core validate`.
+4. Review `SECURITY.md` for allowed origins, CSP, trusted HTML fragments, signed manifests, and disclosure process.
+5. Confirm `CHANGELOG.md` has the release date and public-facing summary.
+6. Run `pnpm --filter @portakit/core validate`.
+7. Publish with provenance when possible:
+
+```bash
+pnpm --filter @portakit/core publish --access public --provenance
+```
+
+For CI releases, prefer npm trusted publishing after the package scope is configured.
+
+## Post-0.1 Hardening
+
+- Add unit tests for registry resolution, event bus behavior, and error reporting.
+- Add browser integration tests for Web Component, ESM module, HTML fragment, and iframe remotes.
+- Add bundle-size tracking for example apps and the SDK.
+- Add signed manifest examples and stricter production CSP recipes.
 
 ## Local Validation
 
 ```bash
-pnpm --filter @openmf/core validate
+pnpm --filter @portakit/core validate
 ```
 
 This type-checks the SDK, builds `dist`, and runs `pnpm pack --dry-run` with the package `prepack` hook.
 
 ## Suggested Release Channels
 
-- `0.1.x`: POC feedback and architecture validation.
+- `0.1.x`: first prototype feedback and architecture validation.
 - `0.2.x`: API cleanup, examples, and tests.
 - `0.3.x`: MCPApps adapter experiments.
 - `1.0.0`: stable manifest schema and runtime contracts.
@@ -43,8 +53,8 @@ This type-checks the SDK, builds `dist`, and runs `pnpm pack --dry-run` with the
 
 Short description:
 
-> Framework-neutral SDK for manifest-driven, self-deployable, AI-native micro frontends without webpack Module Federation.
+> Browser-native runtime SDK for portable app capabilities.
 
 Long description:
 
-> A standards-first micro frontend SDK for Next.js shells, Web Components, ESM remotes, HTML fragments, iframes, async events, observability, and MCPApps-style capability metadata.
+> A standards-first SDK for manifest-driven runtime composition across Next.js shells, Web Components, ESM remotes, HTML fragments, iframes, async events, observability, and MCP Apps-style capability metadata.

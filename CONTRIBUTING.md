@@ -1,12 +1,12 @@
-# Contributing to OpenMF
+# Contributing to PortaKit
 
-Thanks for helping make OpenMF useful, boringly reliable, and safe to adopt.
+Thanks for helping make PortaKit useful, boringly reliable, and safe to adopt.
 
 ## Project Shape
 
 This repository is a pnpm monorepo:
 
-- `packages/platform-sdk`: publishable SDK package, `@openmf/core`
+- `packages/platform-sdk`: publishable SDK package, `@portakit/core`
 - `apps/shell`: Next.js showcase shell
 - `apps/*`: example self-deployable micro apps
 - `tools/*`: MCP and Playwright tooling
@@ -24,7 +24,7 @@ pnpm dev:all
 Run the SDK publish check before changing public package behavior:
 
 ```bash
-pnpm --filter @openmf/core validate
+pnpm --filter @portakit/core validate
 ```
 
 ## Contribution Guidelines
@@ -40,7 +40,7 @@ pnpm --filter @openmf/core validate
 
 - `pnpm lint` passes.
 - `pnpm build` passes.
-- `pnpm --filter @openmf/core validate` passes for SDK changes.
+- `pnpm --filter @portakit/core validate` passes for SDK changes.
 - Public API changes update `packages/platform-sdk/README.md`.
 - Security-sensitive changes update `SECURITY.md` or production notes when needed.
 - New user-facing behavior is covered by docs, examples, or screenshots.

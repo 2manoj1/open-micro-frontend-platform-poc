@@ -1,5 +1,5 @@
 {
-  "name": "@micro-frontend/mcp-demo-app",
+  "name": "@portakit/mcp-demo-app",
   "version": "0.1.0",
   "description": "Interactive MCP Apps SDK Demo Micro App",
   "type": "module",
@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@openmf/core": "workspace:*",
+    "@portakit/core": "workspace:*",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },
