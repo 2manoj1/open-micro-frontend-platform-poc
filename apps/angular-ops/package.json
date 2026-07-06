@@ -13,7 +13,7 @@
     "@angular/common": "22.0.2",
     "@angular/compiler": "22.0.2",
     "@angular/core": "22.0.2",
-    "@angular/elements": "22.0.2",
+    "@angular/elements": "22.0.5",
     "@angular/platform-browser": "22.0.2",
     "@portakit/core": "workspace:*",
     "rxjs": "7.8.2",
