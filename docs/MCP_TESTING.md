@@ -6,15 +6,15 @@ This guide verifies the PortaKit MCP server, MCP Apps resources, Cloudflare rout
 
 Use these public HTTPS endpoints for cloud clients:
 
-- ChatGPT/OpenAI: `https://ai-assistant.manojmukherjee.co.in/mcp/openai`
-- ChatGPT alternate: `https://ai-assistant.manojmukherjee.co.in/mcp/chatgpt`
-- Claude: `https://ai-assistant.manojmukherjee.co.in/mcp/claude`
-- Generic MCP: `https://ai-assistant.manojmukherjee.co.in/mcp`
+- ChatGPT/OpenAI: `https://portakit-demo.manojmukherjee.co.in/mcp/openai`
+- ChatGPT alternate: `https://portakit-demo.manojmukherjee.co.in/mcp/chatgpt`
+- Claude: `https://portakit-demo.manojmukherjee.co.in/mcp/claude`
+- Generic MCP: `https://portakit-demo.manojmukherjee.co.in/mcp`
 
 Related public app URLs:
 
-- Shell dashboard: `https://shell.manojmukherjee.co.in/dashboard`
-- Shell MCP demo: `https://shell.manojmukherjee.co.in/dashboard/mcp-demo`
+- Shell dashboard: `https://portakit-demo.manojmukherjee.co.in/dashboard`
+- Shell MCP demo: `https://portakit-demo.manojmukherjee.co.in/dashboard/mcp-demo`
 - MCP demo bundle: `https://mcp-demo.manojmukherjee.co.in/mcp-demo-app.js`
 - MCP demo manifest: `https://mcp-demo.manojmukherjee.co.in/manifest.json`
 
@@ -39,9 +39,9 @@ Run `pnpm dev:all` and `pnpm mcp:apps:dev` in separate terminals. The shell is t
 Manual checks:
 
 ```bash
-curl -fsS https://ai-assistant.manojmukherjee.co.in/healthz
-curl -fsS https://ai-assistant.manojmukherjee.co.in/apps
-curl -fsS "https://ai-assistant.manojmukherjee.co.in/apps/mcp-demo/resource?fresh=1"
+curl -fsS https://portakit-demo.manojmukherjee.co.in/healthz
+curl -fsS https://portakit-demo.manojmukherjee.co.in/apps
+curl -fsS "https://portakit-demo.manojmukherjee.co.in/apps/mcp-demo/resource?fresh=1"
 curl -fsS "https://mcp-demo.manojmukherjee.co.in/mcp-demo-app.js?fresh=1" -o /dev/null -w "%{http_code}\n"
 ```
 
@@ -56,7 +56,7 @@ Expected:
 Initialize check:
 
 ```bash
-curl -sS -X POST https://ai-assistant.manojmukherjee.co.in/mcp/openai \
+curl -sS -X POST https://portakit-demo.manojmukherjee.co.in/mcp/openai \
   -H 'content-type: application/json' \
   -H 'accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"manual-check","version":"1.0.0"}}}'
@@ -69,7 +69,7 @@ Expected: HTTP `200` with MCP `capabilities` and `serverInfo`.
 Use:
 
 ```text
-https://ai-assistant.manojmukherjee.co.in/mcp/openai
+https://portakit-demo.manojmukherjee.co.in/mcp/openai
 ```
 
 Recommended test flow:
@@ -106,7 +106,7 @@ Expected:
 For Claude Code:
 
 ```bash
-claude mcp add --transport http portakit https://ai-assistant.manojmukherjee.co.in/mcp/claude
+claude mcp add --transport http portakit https://portakit-demo.manojmukherjee.co.in/mcp/claude
 claude mcp list
 ```
 
@@ -123,7 +123,7 @@ Claude API / Workbench-style config:
   "mcp_servers": [
     {
       "type": "url",
-      "url": "https://ai-assistant.manojmukherjee.co.in/mcp/claude",
+      "url": "https://portakit-demo.manojmukherjee.co.in/mcp/claude",
       "name": "portakit"
     }
   ],
@@ -170,7 +170,7 @@ Local host-specific endpoints:
 For cloud protocol testing, choose:
 
 - Transport: `Streamable HTTP`
-- URL: `https://ai-assistant.manojmukherjee.co.in/mcp/openai` or `https://ai-assistant.manojmukherjee.co.in/mcp/claude`
+- URL: `https://portakit-demo.manojmukherjee.co.in/mcp/openai` or `https://portakit-demo.manojmukherjee.co.in/mcp/claude`
 
 Validate:
 

@@ -15,8 +15,8 @@ pnpm demo --mode prod
 
 This runs the Podman stack, checks local production URLs, then starts the Cloudflare named tunnel for:
 
-- `https://shell.manojmukherjee.co.in/dashboard`
-- `https://ai-assistant.manojmukherjee.co.in/mcp`
+- `https://portakit-demo.manojmukherjee.co.in/dashboard`
+- `https://portakit-demo.manojmukherjee.co.in/mcp`
 - `https://mcp-demo.manojmukherjee.co.in`
 
 Use `pnpm mcp:check` after the tunnel is connected to verify the public MCP endpoints and MCP Apps resources.

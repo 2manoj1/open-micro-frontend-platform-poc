@@ -8,7 +8,7 @@ const publicDnsResolver = new Resolver();
 publicDnsResolver.setServers(['1.1.1.1', '8.8.8.8']);
 
 const defaults = {
-  base: process.env.MCP_TEST_BASE_URL ?? 'https://ai-assistant.manojmukherjee.co.in',
+  base: process.env.MCP_TEST_BASE_URL ?? 'https://portakit-demo.manojmukherjee.co.in',
   mcpDemoOrigin: process.env.MCP_TEST_MCP_DEMO_ORIGIN ?? 'https://mcp-demo.manojmukherjee.co.in',
   publicMcpDemoOrigin: process.env.MCP_TEST_PUBLIC_MCP_DEMO_ORIGIN ?? 'https://mcp-demo.manojmukherjee.co.in',
   expectedApps: Number(process.env.MCP_TEST_EXPECTED_APPS ?? 10),

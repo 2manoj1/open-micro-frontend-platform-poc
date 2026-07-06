@@ -11,7 +11,7 @@ x-shell-public-env: &shell-public-env
   NEXT_PUBLIC_BILLING_APP_ORIGIN: https://billing.manojmukherjee.co.in
   NEXT_PUBLIC_ANALYTICS_APP_ORIGIN: https://analytics.manojmukherjee.co.in
   NEXT_PUBLIC_ADMIN_APP_ORIGIN: https://admin.manojmukherjee.co.in
-  NEXT_PUBLIC_AI_ASSISTANT_APP_ORIGIN: https://ai-assistant.manojmukherjee.co.in
+  NEXT_PUBLIC_AI_ASSISTANT_APP_ORIGIN: https://portakit-demo.manojmukherjee.co.in
   NEXT_PUBLIC_VUE_COMMERCE_APP_ORIGIN: https://vue-commerce.manojmukherjee.co.in
   NEXT_PUBLIC_ANGULAR_OPS_APP_ORIGIN: https://angular-ops.manojmukherjee.co.in
   NEXT_PUBLIC_DESIGN_SYSTEM_APP_ORIGIN: https://design-system.manojmukherjee.co.in
@@ -189,15 +189,15 @@ services:
       APP_KIND: mcp
       PORT: 8787
       SHELL_ORIGIN: http://shell:3001
-      PUBLIC_SHELL_ORIGIN: https://shell.manojmukherjee.co.in
-      PUBLIC_MCP_ORIGIN: https://ai-assistant.manojmukherjee.co.in
+      PUBLIC_SHELL_ORIGIN: https://portakit-demo.manojmukherjee.co.in
+      PUBLIC_MCP_ORIGIN: https://portakit-demo.manojmukherjee.co.in
       MCP_APPS_HOST_PROFILE: portable
       MCP_APPS_ASSET_VERSION: 0.8.0-podman
       MCP_APP_CUSTOMER_PUBLIC_ORIGIN: https://customer.manojmukherjee.co.in
       MCP_APP_BILLING_PUBLIC_ORIGIN: https://billing.manojmukherjee.co.in
       MCP_APP_ANALYTICS_PUBLIC_ORIGIN: https://analytics.manojmukherjee.co.in
       MCP_APP_ADMIN_PUBLIC_ORIGIN: https://admin.manojmukherjee.co.in
-      MCP_APP_AI_ASSISTANT_PUBLIC_ORIGIN: https://ai-assistant.manojmukherjee.co.in
+      MCP_APP_AI_ASSISTANT_PUBLIC_ORIGIN: https://portakit-demo.manojmukherjee.co.in
       MCP_APP_VUE_COMMERCE_PUBLIC_ORIGIN: https://vue-commerce.manojmukherjee.co.in
       MCP_APP_ANGULAR_OPS_PUBLIC_ORIGIN: https://angular-ops.manojmukherjee.co.in
       MCP_APP_DESIGN_SYSTEM_PUBLIC_ORIGIN: https://design-system.manojmukherjee.co.in
