@@ -2,8 +2,8 @@
 
 import { createElement, useEffect, useId, useState, type ReactNode } from 'react';
 import { AlertCircle } from 'lucide-react';
-import type { MicroAppConfig } from '@openmf/core';
-import { getDesignSystemComponentTag } from '@micro-frontend/design-system';
+import type { MicroAppConfig } from '@portakit/core';
+import { getDesignSystemComponentTag } from '@portakit/design-system';
 
 interface RuntimeDesignSystemChromeProps {
   designSystemApp: MicroAppConfig;

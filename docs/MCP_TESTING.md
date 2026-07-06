@@ -1,20 +1,20 @@
 # MCP Testing in ChatGPT and Claude
 
-This guide verifies the Open Micro Platform MCP server, MCP Apps resources, Cloudflare routing, and host-specific setup for ChatGPT/OpenAI and Claude.
+This guide verifies the PortaKit MCP server, MCP Apps resources, Cloudflare routing, and host-specific setup for ChatGPT/OpenAI and Claude.
 
 ## Endpoints
 
 Use these public HTTPS endpoints for cloud clients:
 
-- ChatGPT/OpenAI: `https://ai-assistant.manojmukherjee.co.in/mcp/openai`
-- ChatGPT alternate: `https://ai-assistant.manojmukherjee.co.in/mcp/chatgpt`
-- Claude: `https://ai-assistant.manojmukherjee.co.in/mcp/claude`
-- Generic MCP: `https://ai-assistant.manojmukherjee.co.in/mcp`
+- ChatGPT/OpenAI: `https://portakit-demo.manojmukherjee.co.in/mcp/openai`
+- ChatGPT alternate: `https://portakit-demo.manojmukherjee.co.in/mcp/chatgpt`
+- Claude: `https://portakit-demo.manojmukherjee.co.in/mcp/claude`
+- Generic MCP: `https://portakit-demo.manojmukherjee.co.in/mcp`
 
 Related public app URLs:
 
-- Shell dashboard: `https://shell.manojmukherjee.co.in/dashboard`
-- Shell MCP demo: `https://shell.manojmukherjee.co.in/dashboard/mcp-demo`
+- Shell dashboard: `https://portakit-demo.manojmukherjee.co.in/dashboard`
+- Shell MCP demo: `https://portakit-demo.manojmukherjee.co.in/dashboard/mcp-demo`
 - MCP demo bundle: `https://mcp-demo.manojmukherjee.co.in/mcp-demo-app.js`
 - MCP demo manifest: `https://mcp-demo.manojmukherjee.co.in/manifest.json`
 
@@ -29,15 +29,19 @@ pnpm mcp:check
 For a local-only check against local ports:
 
 ```bash
+pnpm dev:all
+pnpm mcp:apps:dev
 pnpm mcp:check:local
 ```
+
+Run `pnpm dev:all` and `pnpm mcp:apps:dev` in separate terminals. The shell is the website surface at `http://127.0.0.1:3001/dashboard`; the MCP Apps server is the AI-native surface at `http://127.0.0.1:8787/mcp`.
 
 Manual checks:
 
 ```bash
-curl -fsS https://ai-assistant.manojmukherjee.co.in/healthz
-curl -fsS https://ai-assistant.manojmukherjee.co.in/apps
-curl -fsS "https://ai-assistant.manojmukherjee.co.in/apps/mcp-demo/resource?fresh=1"
+curl -fsS https://portakit-demo.manojmukherjee.co.in/healthz
+curl -fsS https://portakit-demo.manojmukherjee.co.in/apps
+curl -fsS "https://portakit-demo.manojmukherjee.co.in/apps/mcp-demo/resource?fresh=1"
 curl -fsS "https://mcp-demo.manojmukherjee.co.in/mcp-demo-app.js?fresh=1" -o /dev/null -w "%{http_code}\n"
 ```
 
@@ -52,7 +56,7 @@ Expected:
 Initialize check:
 
 ```bash
-curl -sS -X POST https://ai-assistant.manojmukherjee.co.in/mcp/openai \
+curl -sS -X POST https://portakit-demo.manojmukherjee.co.in/mcp/openai \
   -H 'content-type: application/json' \
   -H 'accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"manual-check","version":"1.0.0"}}}'
@@ -65,7 +69,7 @@ Expected: HTTP `200` with MCP `capabilities` and `serverInfo`.
 Use:
 
 ```text
-https://ai-assistant.manojmukherjee.co.in/mcp/openai
+https://portakit-demo.manojmukherjee.co.in/mcp/openai
 ```
 
 Recommended test flow:
@@ -77,7 +81,7 @@ Recommended test flow:
 5. Prompt:
 
 ```text
-Use the Open Micro Platform MCP app. List the available micro apps, then open the MCP Apps SDK Demo and run the native AI flow.
+Use the PortaKit MCP app. List the available micro apps, then open the MCP Apps SDK Demo and run the native AI flow.
 ```
 
 Targeted prompts:
@@ -102,14 +106,14 @@ Expected:
 For Claude Code:
 
 ```bash
-claude mcp add --transport http open-micro-platform https://ai-assistant.manojmukherjee.co.in/mcp/claude
+claude mcp add --transport http portakit https://portakit-demo.manojmukherjee.co.in/mcp/claude
 claude mcp list
 ```
 
 Then ask Claude:
 
 ```text
-Use the open-micro-platform MCP server. List available apps and inspect the MCP Apps SDK Demo.
+Use the portakit MCP server. List available apps and inspect the MCP Apps SDK Demo.
 ```
 
 Claude API / Workbench-style config:
@@ -119,14 +123,14 @@ Claude API / Workbench-style config:
   "mcp_servers": [
     {
       "type": "url",
-      "url": "https://ai-assistant.manojmukherjee.co.in/mcp/claude",
-      "name": "open-micro-platform"
+      "url": "https://portakit-demo.manojmukherjee.co.in/mcp/claude",
+      "name": "portakit"
     }
   ],
   "tools": [
     {
       "type": "mcp_toolset",
-      "mcp_server_name": "open-micro-platform"
+      "mcp_server_name": "portakit"
     }
   ]
 }
@@ -141,16 +145,32 @@ Expected:
 
 ## MCP Inspector
 
-Use the inspector for protocol-level testing:
+Use the inspector for protocol-level testing. For local development, start the website shell and MCP Apps server first:
 
 ```bash
-npx @modelcontextprotocol/inspector
+pnpm dev:all
+pnpm mcp:apps:dev
+pnpm mcp:check:local
+pnpm mcp:inspector
 ```
 
-Choose:
+Run the long-lived commands in separate terminals. The helper prints the local connection settings and then launches the official MCP Inspector UI.
+
+Choose this local connection:
 
 - Transport: `Streamable HTTP`
-- URL: `https://ai-assistant.manojmukherjee.co.in/mcp/openai` or `https://ai-assistant.manojmukherjee.co.in/mcp/claude`
+- URL: `http://127.0.0.1:8787/mcp`
+
+Local host-specific endpoints:
+
+- OpenAI / ChatGPT: `http://127.0.0.1:8787/mcp/openai`
+- Claude: `http://127.0.0.1:8787/mcp/claude`
+- Generic MCP: `http://127.0.0.1:8787/mcp`
+
+For cloud protocol testing, choose:
+
+- Transport: `Streamable HTTP`
+- URL: `https://portakit-demo.manojmukherjee.co.in/mcp/openai` or `https://portakit-demo.manojmukherjee.co.in/mcp/claude`
 
 Validate:
 
@@ -159,6 +179,8 @@ Validate:
 - `resources/list`
 - `prompts/list`
 - MCP demo tool calls
+
+The Inspector UI defaults to `http://localhost:6274`. To move the Inspector ports on a busy machine, set `CLIENT_PORT` and `SERVER_PORT` before running `pnpm mcp:inspector`.
 
 ## Cloudflare Tunnel
 
@@ -179,9 +201,9 @@ On macOS, keep it alive for testing with the LaunchAgent created at:
 Useful checks:
 
 ```bash
-cloudflared tunnel info open-micro-platform-mcp
+cloudflared tunnel info portakit-mcp
 launchctl print gui/$(id -u)/com.openmicroplatform.mcp-cloudflared
-tail -f /tmp/open-micro-platform-mcp-cloudflared.log
+tail -f /tmp/portakit-mcp-cloudflared.log
 ```
 
 ## References
@@ -191,3 +213,4 @@ tail -f /tmp/open-micro-platform-mcp-cloudflared.log
 - OpenAI MCP Apps compatibility: https://developers.openai.com/apps-sdk/mcp-apps-in-chatgpt
 - Claude Code remote HTTP MCP setup: https://code.claude.com/docs/en/mcp
 - Claude MCP connector API config: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
+- MCP Inspector: https://modelcontextprotocol.io/docs/tools/inspector

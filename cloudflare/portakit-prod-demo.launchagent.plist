@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.portakit.prod-demo</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-lc</string>
+    <string>export PATH="/Users/apple/.nvm/versions/node/v24.15.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"; cd /Users/apple/Downloads/micro-frontend-platform-poc &amp;&amp; exec /opt/homebrew/bin/pnpm prod:serve:local</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/apple/Downloads/micro-frontend-platform-poc</string>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/portakit-prod-demo.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/tmp/portakit-prod-demo.err.log</string>
+</dict>
+</plist>

@@ -6,6 +6,12 @@ export default defineConfig(({ command }) => ({
     'process.env.NODE_ENV': JSON.stringify(command === 'build' ? 'production' : 'development'),
   },
   plugins: [react()],
+  resolve: {
+    dedupe: ['react', 'react-dom'],
+  },
+  optimizeDeps: {
+    include: ['react', 'react-dom/client'],
+  },
   build: {
     lib: {
       entry: 'src/main.tsx',

@@ -73,7 +73,7 @@ async function callOpenAi(prompt: string, context: string): Promise<string | und
       input: [
         {
           role: 'system',
-          content: 'You are the Open Micro Platform AI Assistant. Return concise operational guidance.',
+          content: 'You are the PortaKit AI Assistant. Return concise operational guidance.',
         },
         {
           role: 'user',
@@ -100,7 +100,7 @@ async function callAnthropic(prompt: string, context: string): Promise<string | 
     body: JSON.stringify({
       model: process.env.AI_ASSISTANT_ANTHROPIC_MODEL,
       max_tokens: 320,
-      system: 'You are the Open Micro Platform AI Assistant. Return concise operational guidance.',
+      system: 'You are the PortaKit AI Assistant. Return concise operational guidance.',
       messages: [
         {
           role: 'user',
@@ -130,7 +130,7 @@ async function callGemini(prompt: string, context: string): Promise<string | und
             role: 'user',
             parts: [
               {
-                text: `You are the Open Micro Platform AI Assistant. Context: ${context}\n\nQuestion: ${prompt}`,
+                text: `You are the PortaKit AI Assistant. Context: ${context}\n\nQuestion: ${prompt}`,
               },
             ],
           },

@@ -26,18 +26,18 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install Playwright Chromium
-        run: pnpm --filter @micro-frontend/platform-e2e exec playwright install --with-deps chromium
+        run: pnpm --filter @portakit/platform-e2e exec playwright install --with-deps chromium
 
       - name: Start platform
         run: |
-          pnpm dev:all:ci > /tmp/micro-frontend-platform.log 2>&1 &
+          pnpm dev:all:ci > /tmp/portakit.log 2>&1 &
           for i in {1..90}; do
             if curl -fsS http://127.0.0.1:3001/dashboard > /dev/null; then
               exit 0
             fi
             sleep 2
           done
-          cat /tmp/micro-frontend-platform.log
+          cat /tmp/portakit.log
           exit 1
 
       - name: Run screenshots
@@ -53,4 +53,4 @@ jobs:
           path: |
             tools/platform-e2e/screenshots
             tools/platform-e2e/reports
-            /tmp/micro-frontend-platform.log
+            /tmp/portakit.log

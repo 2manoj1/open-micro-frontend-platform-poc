@@ -22,7 +22,7 @@ The assistant uses a layered runtime strategy:
 
 This keeps the micro app useful in Chrome, Safari, Firefox, CI, and AI-hosted iframe contexts.
 
-OpenMF does not fork the MCP Apps standard. `@openmf/core/mcp-standard` re-exports the official framework-neutral View API (`App`, `PostMessageTransport`), Host API (`AppBridge`), Server helpers (`registerAppTool`, `registerAppResource`, `getUiCapability`), schemas, constants, and host style helpers from `@modelcontextprotocol/ext-apps`. `connectOfficialMcpAppRuntime()` is the opinionated micro-app convenience wrapper on top.
+PortaKit does not fork the MCP Apps standard. `@portakit/core/mcp-standard` re-exports the official framework-neutral View API (`App`, `PostMessageTransport`), Host API (`AppBridge`), Server helpers (`registerAppTool`, `registerAppResource`, `getUiCapability`), schemas, constants, and host style helpers from `@modelcontextprotocol/ext-apps`. `connectOfficialMcpAppRuntime()` is the opinionated micro-app convenience wrapper on top.
 
 The visible demo use case is billing conversion triage. Ask:
 
@@ -61,11 +61,11 @@ This is useful for:
 WebMCP is for frontend, tab-bound agent actions. The SDK exposes:
 
 ```ts
-import { registerWebMcpTool } from '@openmf/core/client'
+import { registerWebMcpTool } from '@portakit/core/client'
 
 registerWebMcpTool({
   name: 'assistant_summarize_platform_health',
-  description: 'Summarize the currently visible Open Micro Platform dashboard health signals.',
+  description: 'Summarize the currently visible PortaKit dashboard health signals.',
   inputSchema: {
     type: 'object',
     properties: {

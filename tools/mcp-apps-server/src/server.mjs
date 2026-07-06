@@ -5,13 +5,14 @@ import {
   RESOURCE_MIME_TYPE,
   registerAppResource,
   registerAppTool,
-} from '@openmf/core/mcp-standard';
-import { createMcpAppHtml } from '@openmf/core/mcp-app';
+} from '@portakit/core/mcp-standard';
+import { createMcpAppHtml } from '@portakit/core/mcp-app';
 import { z } from 'zod';
 
 const PORT = Number(process.env.PORT ?? process.env.MCP_APPS_SERVER_PORT ?? 8787);
 const MCP_PATH = process.env.MCP_APPS_PATH ?? '/mcp';
-const SHELL_ORIGIN = trimTrailingSlash(process.env.PUBLIC_SHELL_ORIGIN ?? process.env.SHELL_ORIGIN ?? 'http://127.0.0.1:3001');
+const SHELL_ORIGIN = trimTrailingSlash(process.env.SHELL_ORIGIN ?? 'http://127.0.0.1:3001');
+const PUBLIC_SHELL_ORIGIN = trimTrailingSlash(process.env.PUBLIC_SHELL_ORIGIN ?? SHELL_ORIGIN);
 const PUBLIC_MCP_ORIGIN = trimTrailingSlash(process.env.PUBLIC_MCP_ORIGIN ?? `http://127.0.0.1:${PORT}`);
 const PUBLIC_APP_BASE_DOMAIN = process.env.PUBLIC_APP_BASE_DOMAIN ?? 'manojmukherjee.co.in';
 const PUBLIC_APP_PROTOCOL = process.env.PUBLIC_APP_PROTOCOL ?? 'https';
@@ -34,7 +35,7 @@ async function main() {
       if (request.method === 'GET' && url.pathname === '/healthz') {
         sendJson(response, 200, {
           ok: true,
-          name: '@micro-frontend/mcp-apps-server',
+          name: '@portakit/mcp-apps-server',
           mcpPath: MCP_PATH,
           profiledPaths: {
             portable: MCP_PATH,
@@ -43,6 +44,7 @@ async function main() {
             chatgpt: `${MCP_PATH}/chatgpt`,
           },
           shellOrigin: SHELL_ORIGIN,
+          publicShellOrigin: PUBLIC_SHELL_ORIGIN,
           publicMcpOrigin: PUBLIC_MCP_ORIGIN,
           defaultHostProfile: MCP_APPS_HOST_PROFILE,
           assetVersion: MCP_APPS_ASSET_VERSION,
@@ -55,6 +57,7 @@ async function main() {
       if (request.method === 'GET' && url.pathname === '/apps') {
         sendJson(response, 200, {
           shellOrigin: SHELL_ORIGIN,
+          publicShellOrigin: PUBLIC_SHELL_ORIGIN,
           publicMcpOrigin: PUBLIC_MCP_ORIGIN,
           apps: cachedApps,
         });
@@ -200,6 +203,7 @@ async function main() {
     console.log(`[mcp-apps-server] listening on ${PUBLIC_MCP_ORIGIN}${MCP_PATH}`);
     console.log(`[mcp-apps-server] profiled paths ${PUBLIC_MCP_ORIGIN}${MCP_PATH}/claude, ${PUBLIC_MCP_ORIGIN}${MCP_PATH}/openai`);
     console.log(`[mcp-apps-server] shell origin ${SHELL_ORIGIN}`);
+    console.log(`[mcp-apps-server] public shell origin ${PUBLIC_SHELL_ORIGIN}`);
     console.log(`[mcp-apps-server] registered apps ${cachedApps.map((app) => app.id).join(', ') || '(none)'}`);
   });
 }
@@ -207,7 +211,7 @@ async function main() {
 function createOpenMicroPlatformServer(apps, hostProfile, mcpPath, requestedResourceUri) {
   const server = new McpServer(
     {
-      name: 'open-micro-platform-mcp-apps',
+      name: 'portakit-mcp-apps',
       version: '0.1.0',
     },
     {
@@ -227,8 +231,8 @@ function createOpenMicroPlatformServer(apps, hostProfile, mcpPath, requestedReso
   server.registerTool(
     'list_open_micro_apps',
     {
-      title: 'List Open Micro Platform MCP Apps',
-      description: 'List micro apps currently exposed as MCP Apps from the Open Micro Platform registry.',
+      title: 'List PortaKit MCP Apps',
+      description: 'List micro apps currently exposed as MCP Apps from the PortaKit registry.',
       inputSchema: {},
     },
     async () => ({
@@ -531,7 +535,7 @@ async function callOpenAi(prompt, context) {
       input: [
         {
           role: 'system',
-          content: 'You are the Open Micro Platform AI Assistant. Return concise operational guidance.',
+          content: 'You are the PortaKit AI Assistant. Return concise operational guidance.',
         },
         {
           role: 'user',
@@ -558,7 +562,7 @@ async function callAnthropic(prompt, context) {
     body: JSON.stringify({
       model: process.env.AI_ASSISTANT_ANTHROPIC_MODEL,
       max_tokens: 320,
-      system: 'You are the Open Micro Platform AI Assistant. Return concise operational guidance.',
+      system: 'You are the PortaKit AI Assistant. Return concise operational guidance.',
       messages: [
         {
           role: 'user',
@@ -588,7 +592,7 @@ async function callGemini(prompt, context) {
             role: 'user',
             parts: [
               {
-                text: `You are the Open Micro Platform AI Assistant. Context: ${context}\n\nQuestion: ${prompt}`,
+                text: `You are the PortaKit AI Assistant. Context: ${context}\n\nQuestion: ${prompt}`,
               },
             ],
           },
@@ -669,8 +673,12 @@ function toMcpServerApp(app) {
   const csp = ui.csp ?? {};
   const connectDomains = normalizeDomains(csp.connect_domains ?? csp.connectDomains, SHELL_ORIGIN);
   const resourceDomains = normalizeDomains(csp.resource_domains ?? csp.resourceDomains, SHELL_ORIGIN);
-  const appPublicOrigin = getPublicAppOrigin(app.id);
   const assetOrigins = collectAssetOrigins(csp);
+  const appPublicOrigin = process.env[`MCP_APP_${toEnvKey(app.id)}_PUBLIC_ORIGIN`]
+    ? trimTrailingSlash(process.env[`MCP_APP_${toEnvKey(app.id)}_PUBLIC_ORIGIN`])
+    : app.app?.runtime?.type === 'html-fragment'
+      ? PUBLIC_SHELL_ORIGIN
+      : getPublicAppOrigin(app.id, assetOrigins);
   const publicConnectDomains = toPublicDomains(connectDomains, appPublicOrigin, assetOrigins);
   const publicResourceDomains = toPublicDomains(resourceDomains, appPublicOrigin, assetOrigins);
   const manifest = app.app
@@ -693,7 +701,7 @@ function toMcpServerApp(app) {
       resourceDomains: dedupe([...publicResourceDomains, PUBLIC_MCP_ORIGIN, appPublicOrigin]),
     },
     permissions: normalizeSandboxPermissions(ui.permissions),
-    individualUrl: `${SHELL_ORIGIN}/dashboard/${app.id}`,
+    individualUrl: `${PUBLIC_SHELL_ORIGIN}/dashboard/${app.id}`,
     tools: ui.tools ?? [],
     resources: ui.resources ?? [],
     prompts: ui.prompts ?? [],
@@ -760,10 +768,27 @@ function makePublicResourceUrl(appId) {
   return `${PUBLIC_MCP_ORIGIN}/apps/${appId}/resource`;
 }
 
-function getPublicAppOrigin(appId) {
+function getPublicAppOrigin(appId, assetOrigins = []) {
   const explicit = process.env[`MCP_APP_${toEnvKey(appId)}_PUBLIC_ORIGIN`];
   if (explicit) return trimTrailingSlash(explicit);
+  if (isLocalOrigin(PUBLIC_MCP_ORIGIN)) {
+    const localAssetOrigin = assetOrigins.find(
+      (origin) => isLocalOrigin(origin) && origin !== SHELL_ORIGIN && origin !== PUBLIC_SHELL_ORIGIN
+    );
+    if (localAssetOrigin) return localAssetOrigin;
+    const localFallbackOrigin = assetOrigins.find((origin) => isLocalOrigin(origin));
+    if (localFallbackOrigin) return localFallbackOrigin;
+  }
   return `${PUBLIC_APP_PROTOCOL}://${appId}.${PUBLIC_APP_BASE_DOMAIN}`;
+}
+
+function isLocalOrigin(value) {
+  try {
+    const hostname = new URL(value).hostname;
+    return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1';
+  } catch {
+    return false;
+  }
 }
 
 function getMcpUiDomain(appId, appPublicOrigin, hostProfile) {
@@ -806,11 +831,11 @@ function rewritePortableHtml(html, app) {
   let output = html;
 
   for (const origin of app.assetOrigins) {
-    if (!origin || origin === SHELL_ORIGIN) continue;
+    if (!origin || origin === SHELL_ORIGIN || origin === PUBLIC_SHELL_ORIGIN) continue;
     output = output.split(origin).join(app.appPublicOrigin);
   }
 
-  output = output.split(SHELL_ORIGIN).join(PUBLIC_MCP_ORIGIN);
+  output = output.split(SHELL_ORIGIN).join(PUBLIC_SHELL_ORIGIN);
   return output;
 }
 
@@ -874,7 +899,7 @@ function rewriteUrl(value, appPublicOrigin, assetOrigins) {
   }
 
   if (value.startsWith(SHELL_ORIGIN)) {
-    return value.replace(SHELL_ORIGIN, PUBLIC_MCP_ORIGIN);
+    return value.replace(SHELL_ORIGIN, PUBLIC_SHELL_ORIGIN);
   }
 
   return value;
@@ -895,7 +920,7 @@ function appendQueryParam(value, key, paramValue) {
 
 function toPublicDomains(domains, appPublicOrigin, assetOrigins) {
   return domains.map((domain) => {
-    if (domain === SHELL_ORIGIN) return PUBLIC_MCP_ORIGIN;
+    if (domain === SHELL_ORIGIN) return PUBLIC_SHELL_ORIGIN;
     if (assetOrigins.includes(domain)) return appPublicOrigin;
     return domain;
   });

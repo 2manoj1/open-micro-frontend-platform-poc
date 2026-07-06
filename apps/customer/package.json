@@ -1,17 +1,19 @@
 {
-  "name": "@micro-frontend/customer-app",
+  "name": "@portakit/customer-app",
   "version": "1.0.0",
   "description": "Customer Micro App",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start:standalone": "node server.js"
   },
   "dependencies": {
-    "@openmf/core": "workspace:*",
+    "@portakit/core": "workspace:*",
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "zod": "^4.2.1"
   },
   "devDependencies": {
     "@types/react": "19.2.17",

@@ -9,7 +9,7 @@
   "entry": "/src/main.ts",
   "styles": ["/design-system-app.css"],
   "singleton": {
-    "package": "@micro-frontend/design-system",
+    "package": "@portakit/design-system",
     "version": "1.0.0",
     "owner": "shell"
   }

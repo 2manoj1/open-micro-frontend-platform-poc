@@ -7,7 +7,7 @@ import {
   isWebMcpAvailable,
   type OfficialMcpAppRuntime,
   registerWebMcpTool,
-} from '@openmf/core/client';
+} from '@portakit/core/client';
 
 interface Message {
   role: 'assistant' | 'user';
@@ -279,7 +279,7 @@ export function AiAssistantApp({ apiBaseUrl }: { apiBaseUrl?: string } = {}) {
     }>({
       name: 'assistant_summarize_platform_health',
       description:
-        'Summarize the currently visible Open Micro Platform dashboard health signals and suggest the next action.',
+        'Summarize the currently visible PortaKit dashboard health signals and suggest the next action.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -384,7 +384,7 @@ export function AiAssistantApp({ apiBaseUrl }: { apiBaseUrl?: string } = {}) {
     const hostRuntime = officialMcpRuntimeRef.current;
     if (hostRuntime?.status === 'connected') {
       try {
-        await hostRuntime.updateModelContext(`Open Micro Platform context: ${platformContext}`);
+        await hostRuntime.updateModelContext(`PortaKit context: ${platformContext}`);
         await hostRuntime.sendLog('info', {
           appId: 'ai-assistant',
           action: 'ask',
@@ -393,7 +393,7 @@ export function AiAssistantApp({ apiBaseUrl }: { apiBaseUrl?: string } = {}) {
 
         const response = await hostRuntime.requestHostCompletion(
           [
-            'Answer this as the Open Micro Platform AI Assistant.',
+            'Answer this as the PortaKit AI Assistant.',
             'Be concise, operational, and use the known cross-app context.',
             `Known platform context: ${platformContext}`,
             `User question: ${prompt}`,
@@ -412,10 +412,10 @@ export function AiAssistantApp({ apiBaseUrl }: { apiBaseUrl?: string } = {}) {
       }
 
       try {
-        await hostRuntime.updateModelContext(`Open Micro Platform context: ${platformContext}`);
+        await hostRuntime.updateModelContext(`PortaKit context: ${platformContext}`);
         const result = await hostRuntime.sendHostMessage(
           [
-            'Answer this as the Open Micro Platform AI Assistant.',
+            'Answer this as the PortaKit AI Assistant.',
             'Use the platform context already shared by the widget.',
             `User question: ${prompt}`,
           ].join('\n')
@@ -444,7 +444,7 @@ export function AiAssistantApp({ apiBaseUrl }: { apiBaseUrl?: string } = {}) {
         session = await window.LanguageModel.create();
         const response = await session.prompt(
           [
-            'You are the Open Micro Platform AI Assistant.',
+            'You are the PortaKit AI Assistant.',
             'Answer as a concise platform operator.',
             `Use this known context: ${platformContext}`,
             `User question: ${prompt}`,

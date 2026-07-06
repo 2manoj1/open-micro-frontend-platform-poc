@@ -14,7 +14,7 @@ Start the MCP Apps server for the AI Assistant app:
 
 ```bash
 PUBLIC_SHELL_ORIGIN=http://127.0.0.1:3001 \
-PUBLIC_MCP_ORIGIN=https://ai-assistant.manojmukherjee.co.in \
+PUBLIC_MCP_ORIGIN=https://portakit-demo.manojmukherjee.co.in \
 PUBLIC_APP_BASE_DOMAIN=manojmukherjee.co.in \
 MCP_APPS_HOST_PROFILE=portable \
 MCP_APPS_ENABLED=ai-assistant \
@@ -37,13 +37,13 @@ http://127.0.0.1:8787/mcp
 Public ChatGPT endpoint after Cloudflare Tunnel:
 
 ```text
-https://ai-assistant.manojmukherjee.co.in/mcp
+https://portakit-demo.manojmukherjee.co.in/mcp
 ```
 
 Public Claude endpoint after Cloudflare Tunnel:
 
 ```text
-https://ai-assistant.manojmukherjee.co.in/mcp
+https://portakit-demo.manojmukherjee.co.in/mcp
 ```
 
 ## Cloudflare Tunnel
@@ -57,7 +57,7 @@ cloudflared tunnel login
 Create a named tunnel:
 
 ```bash
-cloudflared tunnel create open-micro-platform-mcp
+cloudflared tunnel create portakit-mcp
 ```
 
 Update `cloudflare/mcp-apps-tunnel.yml` if Cloudflare created a credentials file with a UUID filename. The `tunnel:` value can be the tunnel name or UUID.
@@ -65,7 +65,7 @@ Update `cloudflare/mcp-apps-tunnel.yml` if Cloudflare created a credentials file
 Create DNS routes:
 
 ```bash
-cloudflared tunnel route dns open-micro-platform-mcp ai-assistant.manojmukherjee.co.in
+pnpm mcp:tunnel:config
 ```
 
 Run the tunnel:
@@ -76,18 +76,18 @@ pnpm mcp:tunnel
 
 The tunnel config routes:
 
-- `https://ai-assistant.manojmukherjee.co.in/mcp` to the MCP Apps server on port `8787`
-- `https://ai-assistant.manojmukherjee.co.in/mcp/claude` to the MCP Apps server on port `8787`
-- `https://ai-assistant.manojmukherjee.co.in/mcp/openai` to the MCP Apps server on port `8787`
-- `https://ai-assistant.manojmukherjee.co.in/ai-assistant-app.js` to the AI Assistant micro app on port `5177`
-- `https://ai-assistant.manojmukherjee.co.in/ai-assistant-app.css` to the AI Assistant micro app on port `5177`
+- `https://portakit-demo.manojmukherjee.co.in/mcp` to the MCP Apps server on port `8787`
+- `https://portakit-demo.manojmukherjee.co.in/mcp/claude` to the MCP Apps server on port `8787`
+- `https://portakit-demo.manojmukherjee.co.in/mcp/openai` to the MCP Apps server on port `8787`
+- `https://portakit-demo.manojmukherjee.co.in/ai-assistant-app.js` to the AI Assistant micro app on port `5177`
+- `https://portakit-demo.manojmukherjee.co.in/ai-assistant-app.css` to the AI Assistant micro app on port `5177`
 
 ## ChatGPT Plus
 
 In ChatGPT connectors / MCP configuration, add:
 
 ```text
-https://ai-assistant.manojmukherjee.co.in/mcp
+https://portakit-demo.manojmukherjee.co.in/mcp
 ```
 
 Ask:

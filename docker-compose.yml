@@ -1,17 +1,17 @@
-name: micro-frontend-platform
+name: portakit
 
 x-app-build: &app-build
   context: .
   dockerfile: Dockerfile
 
 x-shell-public-env: &shell-public-env
-  NEXT_PUBLIC_PLATFORM_SHELL_NAME: Open Micro Platform
+  NEXT_PUBLIC_PLATFORM_SHELL_NAME: PortaKit
   NEXT_PUBLIC_MICRO_APP_VITE_REFRESH: 'false'
   NEXT_PUBLIC_CUSTOMER_APP_ORIGIN: https://customer.manojmukherjee.co.in
   NEXT_PUBLIC_BILLING_APP_ORIGIN: https://billing.manojmukherjee.co.in
   NEXT_PUBLIC_ANALYTICS_APP_ORIGIN: https://analytics.manojmukherjee.co.in
   NEXT_PUBLIC_ADMIN_APP_ORIGIN: https://admin.manojmukherjee.co.in
-  NEXT_PUBLIC_AI_ASSISTANT_APP_ORIGIN: https://ai-assistant.manojmukherjee.co.in
+  NEXT_PUBLIC_AI_ASSISTANT_APP_ORIGIN: https://portakit-demo.manojmukherjee.co.in
   NEXT_PUBLIC_VUE_COMMERCE_APP_ORIGIN: https://vue-commerce.manojmukherjee.co.in
   NEXT_PUBLIC_ANGULAR_OPS_APP_ORIGIN: https://angular-ops.manojmukherjee.co.in
   NEXT_PUBLIC_DESIGN_SYSTEM_APP_ORIGIN: https://design-system.manojmukherjee.co.in
@@ -40,9 +40,9 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/customer-app'
+        APP_FILTER: '@portakit/customer-app'
     environment:
-      APP_FILTER: '@micro-frontend/customer-app'
+      APP_FILTER: '@portakit/customer-app'
       APP_KIND: remote
       PORT: 5173
     ports:
@@ -52,9 +52,9 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/billing-app'
+        APP_FILTER: '@portakit/billing-app'
     environment:
-      APP_FILTER: '@micro-frontend/billing-app'
+      APP_FILTER: '@portakit/billing-app'
       APP_KIND: remote
       PORT: 5174
     ports:
@@ -64,9 +64,9 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/analytics-app'
+        APP_FILTER: '@portakit/analytics-app'
     environment:
-      APP_FILTER: '@micro-frontend/analytics-app'
+      APP_FILTER: '@portakit/analytics-app'
       APP_KIND: remote
       PORT: 5175
     ports:
@@ -76,9 +76,9 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/admin-app'
+        APP_FILTER: '@portakit/admin-app'
     environment:
-      APP_FILTER: '@micro-frontend/admin-app'
+      APP_FILTER: '@portakit/admin-app'
       APP_KIND: remote
       PORT: 5176
     ports:
@@ -88,9 +88,9 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/ai-assistant-app'
+        APP_FILTER: '@portakit/ai-assistant-app'
     environment:
-      APP_FILTER: '@micro-frontend/ai-assistant-app'
+      APP_FILTER: '@portakit/ai-assistant-app'
       APP_KIND: remote
       PORT: 5177
     ports:
@@ -100,9 +100,9 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/vue-commerce-app'
+        APP_FILTER: '@portakit/vue-commerce-app'
     environment:
-      APP_FILTER: '@micro-frontend/vue-commerce-app'
+      APP_FILTER: '@portakit/vue-commerce-app'
       APP_KIND: remote
       PORT: 5178
     ports:
@@ -112,9 +112,9 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/angular-ops-app'
+        APP_FILTER: '@portakit/angular-ops-app'
     environment:
-      APP_FILTER: '@micro-frontend/angular-ops-app'
+      APP_FILTER: '@portakit/angular-ops-app'
       APP_KIND: remote
       PORT: 5179
     ports:
@@ -124,9 +124,9 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/design-system-app'
+        APP_FILTER: '@portakit/design-system-app'
     environment:
-      APP_FILTER: '@micro-frontend/design-system-app'
+      APP_FILTER: '@portakit/design-system-app'
       APP_KIND: remote
       PORT: 5180
     ports:
@@ -136,9 +136,9 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/mcp-demo-app'
+        APP_FILTER: '@portakit/mcp-demo-app'
     environment:
-      APP_FILTER: '@micro-frontend/mcp-demo-app'
+      APP_FILTER: '@portakit/mcp-demo-app'
       APP_KIND: remote
       PORT: 5181
     ports:
@@ -148,7 +148,7 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/shell'
+        APP_FILTER: '@portakit/shell'
         <<: *shell-public-env
     depends_on:
       - customer
@@ -161,7 +161,7 @@ services:
       - design-system
       - mcp-demo
     environment:
-      APP_FILTER: '@micro-frontend/shell'
+      APP_FILTER: '@portakit/shell'
       APP_KIND: shell
       PORT: 3001
       <<: *shell-public-env
@@ -172,7 +172,7 @@ services:
     build:
       <<: *app-build
       args:
-        APP_FILTER: '@micro-frontend/mcp-apps-server'
+        APP_FILTER: '@portakit/mcp-apps-server'
     depends_on:
       - shell
       - customer
@@ -185,18 +185,19 @@ services:
       - design-system
       - mcp-demo
     environment:
-      APP_FILTER: '@micro-frontend/mcp-apps-server'
+      APP_FILTER: '@portakit/mcp-apps-server'
       APP_KIND: mcp
       PORT: 8787
       SHELL_ORIGIN: http://shell:3001
-      PUBLIC_MCP_ORIGIN: https://ai-assistant.manojmukherjee.co.in
+      PUBLIC_SHELL_ORIGIN: https://portakit-demo.manojmukherjee.co.in
+      PUBLIC_MCP_ORIGIN: https://portakit-demo.manojmukherjee.co.in
       MCP_APPS_HOST_PROFILE: portable
       MCP_APPS_ASSET_VERSION: 0.8.0-podman
       MCP_APP_CUSTOMER_PUBLIC_ORIGIN: https://customer.manojmukherjee.co.in
       MCP_APP_BILLING_PUBLIC_ORIGIN: https://billing.manojmukherjee.co.in
       MCP_APP_ANALYTICS_PUBLIC_ORIGIN: https://analytics.manojmukherjee.co.in
       MCP_APP_ADMIN_PUBLIC_ORIGIN: https://admin.manojmukherjee.co.in
-      MCP_APP_AI_ASSISTANT_PUBLIC_ORIGIN: https://ai-assistant.manojmukherjee.co.in
+      MCP_APP_AI_ASSISTANT_PUBLIC_ORIGIN: https://portakit-demo.manojmukherjee.co.in
       MCP_APP_VUE_COMMERCE_PUBLIC_ORIGIN: https://vue-commerce.manojmukherjee.co.in
       MCP_APP_ANGULAR_OPS_PUBLIC_ORIGIN: https://angular-ops.manojmukherjee.co.in
       MCP_APP_DESIGN_SYSTEM_PUBLIC_ORIGIN: https://design-system.manojmukherjee.co.in

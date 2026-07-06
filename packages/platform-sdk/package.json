@@ -1,12 +1,14 @@
 {
-  "name": "@openmf/core",
+  "name": "@portakit/core",
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "Framework-neutral micro frontend runtime SDK for shell and self-deployable micro apps",
+  "description": "Browser-native runtime SDK for portable app capabilities",
   "keywords": [
-    "micro-frontend",
-    "micro-frontends",
+    "app-capabilities",
+    "runtime-composition",
+    "manifest",
+    "manifest-registry",
     "web-components",
     "nextjs",
     "rsc",
@@ -14,21 +16,23 @@
     "mcpapps",
     "event-bus",
     "module-federation-alternative",
-    "frontend-platform"
+    "frontend-platform",
+    "micro-frontend"
   ],
   "author": "Manoj Mukherjee",
   "license": "MIT",
-  "homepage": "https://github.com/2manoj1/open-micro-frontend-platform-poc#readme",
+  "homepage": "https://github.com/2manoj1/open-portakit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/2manoj1/open-micro-frontend-platform-poc.git",
+    "url": "git+https://github.com/2manoj1/open-portakit.git",
     "directory": "packages/platform-sdk"
   },
   "bugs": {
-    "url": "https://github.com/2manoj1/open-micro-frontend-platform-poc/issues"
+    "url": "https://github.com/2manoj1/open-portakit/issues"
   },
   "sideEffects": false,
   "files": [
+    "*.ts",
     "dist",
     "LICENSE",
     "README.md"
@@ -94,6 +98,14 @@
       "types": "./dist/web-mcp.d.ts",
       "import": "./dist/web-mcp.js"
     },
+    "./configurable-app": {
+      "types": "./dist/configurable-app.d.ts",
+      "import": "./dist/configurable-app.js"
+    },
+    "./configurable-app-server": {
+      "types": "./dist/configurable-app-server.d.ts",
+      "import": "./dist/configurable-app-server.js"
+    },
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
@@ -106,9 +118,12 @@
     "access": "public"
   },
   "dependencies": {
-    "@modelcontextprotocol/ext-apps": "1.7.4"
+    "@modelcontextprotocol/ext-apps": "1.7.4",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@types/node": "^20",
     "typescript": "6.0.3"
   }
 }

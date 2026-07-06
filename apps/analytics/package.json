@@ -1,5 +1,5 @@
 {
-  "name": "@micro-frontend/analytics-app",
+  "name": "@portakit/analytics-app",
   "version": "1.0.0",
   "description": "Analytics Micro App",
   "type": "module",
@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@openmf/core": "workspace:*",
+    "@portakit/core": "workspace:*",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },

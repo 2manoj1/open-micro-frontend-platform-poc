@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const routes = [
   "/",
@@ -9,6 +9,7 @@ const routes = [
   "/dashboard/analytics",
   "/dashboard/admin",
   "/dashboard/ai-assistant",
+  "/dashboard/mcp-demo",
   "/dashboard/vue-commerce",
   "/dashboard/angular-ops",
   "/dashboard/design-system",
@@ -21,6 +22,7 @@ test.describe("Platform Screenshots", () => {
       await page.goto(route);
 
       await page.waitForLoadState("networkidle");
+      await expect(page.getByText("Micro App Error Fallback")).toHaveCount(0);
 
       const file = route === "/" ? "landing" : route.replace(/\//g, "-");
 

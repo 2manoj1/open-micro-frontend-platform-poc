@@ -1,20 +1,23 @@
-# @openmf/core
+# @portakit/core
 
-Framework-neutral SDK for manifest-driven, self-deployable, AI-native micro frontends without webpack Module Federation.
+Framework-neutral SDK for manifest-driven, self-deployable, AI-native app capabilities without webpack Module Federation.
 
 The SDK gives shell teams and app teams a small standards-first contract:
 
 - Web Components for React, Vue, Angular, Lit, Stencil, or plain Custom Elements.
-- ESM remotes with `mount(container, context)`.
+- ESM capabilities with `mount(container, context)`.
 - HTML fragments for static, SSR, SSG, ISR, and RSC-compatible shell rendering.
-- iframe isolation for full-document remotes.
+- iframe isolation for full-document capabilities.
 - Async event bus, runtime state, error reporting, and no-white-screen loading states.
 - MCP Apps and WebMCP adapters so the same app can run in a web shell, standalone, PWA, or AI-native host.
 
 ## Install
 
 ```bash
-npm install @openmf/core
+npm install @portakit/core
+pnpm add @portakit/core
+yarn add @portakit/core
+bun add @portakit/core
 ```
 
 This package is ESM-first and ships TypeScript declarations for every subpath export.
@@ -22,25 +25,25 @@ This package is ESM-first and ships TypeScript declarations for every subpath ex
 ## Entry Points
 
 ```ts
-import { createMicroAppRegistry } from '@openmf/core/registry'
-import { mountMicroApp } from '@openmf/core/shell'
-import { defineMicroAppElement } from '@openmf/core/client'
-import { createMcpAppHtml } from '@openmf/core/mcp-app'
-import { createMicroAppRuntimeState, waitForMicroAppReady } from '@openmf/core/runtime-state'
-import { eventBus, PlatformEvents } from '@openmf/core/event-bus'
+import { createMicroAppRegistry } from '@portakit/core/registry'
+import { mountMicroApp } from '@portakit/core/shell'
+import { defineMicroAppElement } from '@portakit/core/client'
+import { createMcpAppHtml } from '@portakit/core/mcp-app'
+import { createMicroAppRuntimeState, waitForMicroAppReady } from '@portakit/core/runtime-state'
+import { eventBus, PlatformEvents } from '@portakit/core/event-bus'
 ```
 
 The root import re-exports the stable SDK modules:
 
 ```ts
-import { mountMicroApp, createMcpAppResourceDescriptor } from '@openmf/core'
-import { App, registerAppTool } from '@openmf/core/mcp-standard'
+import { mountMicroApp, createMcpAppResourceDescriptor } from '@portakit/core'
+import { App, registerAppTool } from '@portakit/core/mcp-standard'
 ```
 
-## Micro App Contract
+## Capability Contract
 
 ```ts
-import { defineMicroAppElement, emitMcpAppEvent } from '@openmf/core/client'
+import { defineMicroAppElement, emitMcpAppEvent } from '@portakit/core/client'
 
 defineMicroAppElement('micro-orders-app', {
   mount(host, context) {
@@ -55,12 +58,12 @@ defineMicroAppElement('micro-orders-app', {
 })
 ```
 
-Any framework can own the implementation behind the custom element. The shell only depends on the runtime manifest and browser-native loading contract.
+Any framework can own the implementation behind the custom element. The shell only depends on the capability manifest and browser-native loading contract.
 
 ## Shell Contract
 
 ```ts
-import { createMicroAppRuntimeState, mountMicroApp, waitForMicroAppReady } from '@openmf/core/shell'
+import { createMicroAppRuntimeState, mountMicroApp, waitForMicroAppReady } from '@portakit/core/shell'
 
 setRuntimeState(createMicroAppRuntimeState(appConfig, 'loading-assets'))
 
@@ -82,7 +85,7 @@ setRuntimeState(createMicroAppRuntimeState(appConfig, 'ready'))
 ## Registry Validation
 
 ```ts
-import { createMicroAppRegistry, validateMicroAppRegistry } from '@openmf/core/registry'
+import { createMicroAppRegistry, validateMicroAppRegistry } from '@portakit/core/registry'
 
 const issues = validateMicroAppRegistry(apps)
 if (issues.length) {
@@ -96,7 +99,7 @@ The registry validates required manifest fields, runtime configuration, duplicat
 
 ## MCP Apps
 
-OpenMF wraps the official MCP Apps SDK instead of replacing it. Use `@openmf/core/mcp-standard` when you need direct access to the standard API surface:
+PortaKit wraps the official MCP Apps SDK instead of replacing it. Use `@portakit/core/mcp-standard` when you need direct access to the standard API surface:
 
 ```ts
 import {
@@ -107,13 +110,13 @@ import {
   getUiCapability,
   registerAppResource,
   registerAppTool,
-} from '@openmf/core/mcp-standard'
+} from '@portakit/core/mcp-standard'
 ```
 
-That module re-exports the framework-neutral View APIs, Host bridge APIs, Server helpers, schemas, constants, and host style helpers from `@modelcontextprotocol/ext-apps`. The higher-level OpenMF runtime below is a convenience layer for micro apps that want common defaults.
+That module re-exports the framework-neutral View APIs, Host bridge APIs, Server helpers, schemas, constants, and host style helpers from `@modelcontextprotocol/ext-apps`. The higher-level PortaKit runtime below is a convenience layer for micro apps that want common defaults.
 
 ```ts
-import { connectOfficialMcpAppRuntime } from '@openmf/core/client'
+import { connectOfficialMcpAppRuntime } from '@portakit/core/client'
 
 const runtime = await connectOfficialMcpAppRuntime({
   name: 'Orders App',
@@ -152,7 +155,7 @@ Register lifecycle handlers before `connect()` is called. `connectOfficialMcpApp
 Shells can expose the same app as an MCP Apps HTML resource:
 
 ```ts
-import { createMcpAppHtml, createMcpAppResourceDescriptor } from '@openmf/core/mcp-app'
+import { createMcpAppHtml, createMcpAppResourceDescriptor } from '@portakit/core/mcp-app'
 
 const descriptor = createMcpAppResourceDescriptor(app, {
   shellOrigin: 'https://shell.example.com',
@@ -169,7 +172,7 @@ MCP UI permissions are emitted as objects, for example `{ clipboardWrite: {} }`,
 ## WebMCP Tools
 
 ```ts
-import { registerWebMcpTool } from '@openmf/core/client'
+import { registerWebMcpTool } from '@portakit/core/client'
 
 const registration = registerWebMcpTool({
   name: 'orders_summarize',
@@ -203,11 +206,13 @@ Registration is a no-op when the browser does not expose `document.modelContext`
 ## Publish Check
 
 ```bash
-pnpm --filter @openmf/core validate
+pnpm --filter @portakit/core validate
 ```
 
 This runs type-checking, builds `dist`, and performs `pnpm pack --dry-run` so you can inspect exactly what npm would receive.
 
+Stop `pnpm dev:all` before running this check. The dry-run pack flow cleans and rebuilds `dist`, so live dev servers can briefly log module resolution errors while the package output is being recreated.
+
 ## Status
 
-`0.x` is experimental while the manifest schema and MCP Apps adapters settle. The architecture is designed for Next.js RSC/SSR/SSG/ISR shells, CSR micro apps from any framework, and AI-native hosts that support MCP Apps-style interactive surfaces.
+`0.x` is experimental while the manifest schema and MCP Apps adapters settle. The architecture is designed for Next.js RSC/SSR/SSG/ISR shells, CSR app capabilities from any framework, and AI-native hosts that support MCP Apps-style interactive surfaces.
