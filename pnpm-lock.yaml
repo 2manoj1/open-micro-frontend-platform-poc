@@ -147,8 +147,8 @@ importers:
         specifier: 22.0.2
         version: 22.0.2(@angular/compiler@22.0.2)(rxjs@7.8.2)(zone.js@0.16.2)
       '@angular/elements':
-        specifier: 22.0.2
-        version: 22.0.2(@angular/core@22.0.2(@angular/compiler@22.0.2)(rxjs@7.8.2)(zone.js@0.16.2))(rxjs@7.8.2)
+        specifier: 22.0.5
+        version: 22.0.5(@angular/core@22.0.2(@angular/compiler@22.0.2)(rxjs@7.8.2)(zone.js@0.16.2))(rxjs@7.8.2)
       '@angular/platform-browser':
         specifier: 22.0.2
         version: 22.0.2(@angular/animations@22.0.2(@angular/core@22.0.2(@angular/compiler@22.0.2)(rxjs@7.8.2)(zone.js@0.16.2)))(@angular/common@22.0.2(@angular/core@22.0.2(@angular/compiler@22.0.2)(rxjs@7.8.2)(zone.js@0.16.2))(rxjs@7.8.2))(@angular/core@22.0.2(@angular/compiler@22.0.2)(rxjs@7.8.2)(zone.js@0.16.2))
@@ -555,11 +555,11 @@ packages:
       zone.js:
         optional: true
 
-  '@angular/elements@22.0.2':
-    resolution: {integrity: sha512-ATwjZcmVAwZWm/HsK33hKEjII8xVUQTYvvwtiXQr+RXXb/0CXrxPoUDWXutZmpY2q0Etc4F7pHiVNCT91nNS4A==}
+  '@angular/elements@22.0.5':
+    resolution: {integrity: sha512-xZy08VcGoy2QAC2cZSa0rwhQw6sEG2BQLzucnspD8AhGLFCMnqaSj25wBtHJL6DZuPWxkx2FznMd2pyMz87tmQ==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      '@angular/core': 22.0.2
+      '@angular/core': 22.0.5
       rxjs: ^6.5.3 || ^7.4.0
 
   '@angular/platform-browser@22.0.2':
@@ -4277,7 +4277,7 @@ snapshots:
       '@angular/compiler': 22.0.2
       zone.js: 0.16.2
 
-  '@angular/elements@22.0.2(@angular/core@22.0.2(@angular/compiler@22.0.2)(rxjs@7.8.2)(zone.js@0.16.2))(rxjs@7.8.2)':
+  '@angular/elements@22.0.5(@angular/core@22.0.2(@angular/compiler@22.0.2)(rxjs@7.8.2)(zone.js@0.16.2))(rxjs@7.8.2)':
     dependencies:
       '@angular/core': 22.0.2(@angular/compiler@22.0.2)(rxjs@7.8.2)(zone.js@0.16.2)
       rxjs: 7.8.2
