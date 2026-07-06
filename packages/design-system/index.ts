@@ -1,5 +1,5 @@
 export const designSystemContract = {
-  name: 'Open Micro Design System',
+  name: 'PortaKit Design System',
   version: '1.0.0',
   tokenPrefix: '--omf',
   singleton: true,

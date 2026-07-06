@@ -87,4 +87,4 @@ That is the main long-term idea: a micro app becomes a portable capability surfa
 - Error fallback and observability by default.
 - Publishable TypeScript SDK with subpath exports.
 
-This POC is not the final product. It is a working foundation for an open-source library that can grow into a standards-first micro frontend platform.
+This prototype is not the final product. It is a working foundation for an open-source library that can grow into a standards-first micro frontend platform.

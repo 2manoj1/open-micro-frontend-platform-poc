@@ -1,8 +1,8 @@
-# PortaKit Prototype - MVP Summary
+# PortaKit MVP Summary
 
 ## Status
 
-This repository is now an MVP-ready proof of concept for a future-ready micro frontend platform:
+This repository is now an MVP-ready prototype for a future-ready micro frontend platform:
 
 - Next.js `16.2.9` shell with App Router, RSC routes, Suspense boundaries, and client runtime islands
 - Publishable SDK package under `packages/platform-sdk`

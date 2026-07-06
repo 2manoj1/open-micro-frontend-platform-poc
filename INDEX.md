@@ -1,249 +1,101 @@
-# PortaKit Prototype - Documentation Index
+# PortaKit Documentation Index
 
-Welcome to the PortaKit Prototype! This document serves as your guide to all project documentation.
+PortaKit is the open runtime for composable applications. Use this index when you want the fastest path into the repo.
 
-## 📖 Start Here
+## Start Here
 
-### For Quick Setup
-👉 **[QUICKSTART.md](./QUICKSTART.md)** - Get running in 5 minutes
-- Installation steps
-- Starting the shell
-- Running micro apps
-- Troubleshooting
+- [README.md](./README.md): project overview and architecture
+- [QUICKSTART.md](./QUICKSTART.md): fresh-clone local setup
+- [PROJECT_SUMMARY.md](./PROJECT_SUMMARY.md): MVP status and architecture proof points
+- [VISION.md](./VISION.md): long-term direction
+- [SECURITY.md](./SECURITY.md): vulnerability reporting and trust model
 
-### For Project Overview
-👉 **[POC_SUMMARY.md](./POC_SUMMARY.md)** - High-level summary
-- What was built
-- Architecture highlights
-- Proof points & key features
-- Future enhancements
+## Contributor Docs
 
-### For Complete Documentation
-👉 **[README.md](./README.md)** - Comprehensive guide
-- Project structure
-- Architecture details
-- Communication patterns
-- Deployment strategy
+- [CONTRIBUTING.md](./CONTRIBUTING.md): contribution workflow
+- [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md): community expectations
+- [GOVERNANCE.md](./GOVERNANCE.md): maintainer model
+- [ROADMAP.md](./ROADMAP.md): planned work
+- [SUPPORT.md](./SUPPORT.md): where to ask for help
 
-## 🗂️ Project Structure
+## Runtime And AI Docs
 
-```
-portakit/
-├── INDEX.md                    ← You are here
-├── QUICKSTART.md              ← 5-minute setup
-├── POC_SUMMARY.md             ← Architecture overview
-├── README.md                  ← Full documentation
-│
-├── apps/
-│   ├── shell/                 # Super App (Next.js 16)
-│   │   ├── app/page.tsx      # Landing page
-│   │   ├── app/dashboard/    # Dashboard & app loader
-│   │   └── components/ui/    # UI components
-│   ├── billing/               # Billing micro app (Vite)
-│   ├── analytics/             # Analytics micro app (Vite)
-│   └── customer/              # Customer micro app (Next.js)
-│
-├── packages/
-│   └── platform-sdk/          # Shared SDK
-│       ├── event-bus.ts      # Communication layer
-│       └── index.ts          # Exports & utilities
-│
-└── package.json              # Workspace root
-```
+- [AI_USE_CASES.md](./AI_USE_CASES.md): AI-native capability scenarios
+- [MCP_APPS_CHATGPT.md](./MCP_APPS_CHATGPT.md): ChatGPT and MCP Apps testing
+- [docs/MCP_TESTING.md](./docs/MCP_TESTING.md): local and cloud MCP verification
+- [DEPLOYMENT.md](./DEPLOYMENT.md): local production and Cloudflare tunnel setup
 
-## 🚀 Quick Links
+## Repository Map
 
-### Getting Started
-1. [QUICKSTART.md](./QUICKSTART.md) - Installation & running
-2. [QUICKSTART.md#3-navigate-to-dashboard](./QUICKSTART.md#3-navigate-to-dashboard) - Using the dashboard
-3. [QUICKSTART.md#6-build-your-own-micro-app](./QUICKSTART.md#6-build-your-own-micro-app) - Create new micro app
+```text
+apps/
+  shell/          Next.js shell and dashboard
+  docs/           official documentation site
+  customer/       React capability example
+  billing/        React capability example
+  analytics/      React capability example
+  admin/          React capability example
+  ai-assistant/   AI-native capability example
+  vue-commerce/   Vue capability example
+  angular-ops/    Angular capability example
+  mcp-demo/       MCP Apps capability example
 
-### Understanding the Architecture
-1. [POC_SUMMARY.md#-architecture-highlights](./POC_SUMMARY.md#-architecture-highlights) - Core design
-2. [README.md#-architecture](./README.md#-architecture) - Detailed breakdown
-3. [README.md#-communication-patterns](./README.md#-communication-patterns) - How apps talk
+packages/
+  platform-sdk/   publishable @portakit/core SDK
+  design-system/  platform design tokens and contract
 
-### Code Reference
-1. **Platform SDK**: `packages/platform-sdk/event-bus.ts`
-   - EventBus implementation
-   - Event types and API
+tools/
+  mcp-apps-server/  MCP Apps server
+  platform-e2e/     Playwright checks and generated artifacts
 
-2. **Shell App**: `apps/shell/app/`
-   - Landing page: `page.tsx`
-   - Dashboard: `dashboard/page.tsx`
-   - App loader: `dashboard/[appName]/page.tsx`
+docs/
+  assets/        architecture and curated docs images
+  architecture/  future architecture docs
+  adr/           future architecture decision records
 
-3. **Billing Micro App**: `apps/billing/src/`
-   - Web Component: `main.tsx`
-   - React component: `BillingApp.tsx`
-   - Styles: `app.css`
-
-4. **Analytics Micro App**: `apps/analytics/src/`
-   - Web Component: `main.tsx`
-   - React component: `AnalyticsApp.tsx`
-   - Styles: `app.css`
-
-## 🎯 Key Concepts
-
-### EventBus Pattern
-Communication layer for loose coupling between apps:
-```typescript
-import { eventBus, PlatformEvents } from '@portakit/core'
-
-// Subscribe
-eventBus.on(PlatformEvents.USER_LOGGED_IN, (event) => {
-  console.log('Event received:', event.payload)
-})
-
-// Publish
-eventBus.emit(
-  PlatformEvents.SHOW_NOTIFICATION,
-  'my-app',
-  { message: 'Hello!' }
-)
+rfcs/
+  0001-vision.md
 ```
 
-### Web Components
-Standard browser API for app encapsulation:
-```typescript
-class MicroYourApp extends HTMLElement {
-  connectedCallback() {
-    const root = ReactDOM.createRoot(this)
-    root.render(<YourApp />)
-  }
-}
-customElements.define('micro-your-app', MicroYourApp)
-```
-
-### Dynamic Loading
-Shell loads micro apps at runtime:
-```typescript
-const script = document.createElement('script')
-script.src = 'http://path-to-app/app.js'
-document.head.appendChild(script)
-
-const element = document.createElement('micro-your-app')
-containerRef.current.appendChild(element)
-```
-
-## 📚 Documentation by Topic
-
-### Setup & Installation
-- [QUICKSTART.md](./QUICKSTART.md) - Getting started
-- [QUICKSTART.md#prerequisites](./QUICKSTART.md#prerequisites) - Requirements
-- [QUICKSTART.md#troubleshooting](./QUICKSTART.md#troubleshooting) - Common issues
-
-### Architecture & Design
-- [POC_SUMMARY.md#-key-design-decisions](./POC_SUMMARY.md#-key-design-decisions) - Architecture rationale
-- [README.md#-architecture](./README.md#-architecture) - Detailed architecture
-- [README.md#-deployment-strategy](./README.md#-deployment-strategy) - Production deployment
-
-### Development
-- [QUICKSTART.md#6-build-your-own-micro-app](./QUICKSTART.md#6-build-your-own-micro-app) - Create new app
-- [QUICKSTART.md#8-test-eventbus-communication](./QUICKSTART.md#8-test-eventbus-communication) - EventBus usage
-- [README.md#-communication-patterns](./README.md#-communication-patterns) - Communication examples
-
-### Production Readiness
-- [POC_SUMMARY.md#-checklist-for-production](./POC_SUMMARY.md#-checklist-for-production) - Production checklist
-- [README.md#-future-enhancements](./README.md#-future-enhancements) - Roadmap
-- [README.md#-deployment-strategy](./README.md#-deployment-strategy) - Deployment approach
-
-## 🔍 File Guide
-
-| File | Purpose | Audience |
-|------|---------|----------|
-| **INDEX.md** | Navigation hub | Everyone (start here) |
-| **QUICKSTART.md** | 5-minute setup | Beginners |
-| **POC_SUMMARY.md** | High-level overview | Architects, decision makers |
-| **README.md** | Full documentation | Developers, architects |
-| **apps/shell/** | Main application | Frontend developers |
-| **apps/billing/** | Example micro app | Micro app developers |
-| **apps/analytics/** | Example micro app | Micro app developers |
-| **packages/platform-sdk/** | Shared utilities | All developers |
-
-## 🎓 Learning Path
-
-### For First-Time Users
-1. Read this file (INDEX.md) - 2 minutes
-2. Read [QUICKSTART.md](./QUICKSTART.md) - 5 minutes
-3. Run `npm run dev` and explore the UI - 5 minutes
-4. Read [POC_SUMMARY.md](./POC_SUMMARY.md) - 10 minutes
-
-### For Developers
-1. [QUICKSTART.md](./QUICKSTART.md) - Setup
-2. [README.md](./README.md) - Architecture deep dive
-3. Explore `apps/shell/app/` - Shell implementation
-4. Explore `apps/billing/src/` - Micro app example
-5. Review `packages/platform-sdk/` - SDK utilities
-
-### For Architects
-1. [POC_SUMMARY.md](./POC_SUMMARY.md) - Overview
-2. [README.md#-architecture](./README.md#-architecture) - Architecture details
-3. [POC_SUMMARY.md#-architecture-proof-points](./POC_SUMMARY.md#-architecture-proof-points) - Validation table
-4. [README.md#-future-enhancements](./README.md#-future-enhancements) - Roadmap
-
-## 💻 Essential Commands
+## Essential Commands
 
 ```bash
-# Navigate to shell
-cd apps/shell
-
-# Install dependencies
-npm install
-
-# Start development
-npm run dev
-
-# Build for production
-npm run build
-
-# View production build
-npm run start
+pnpm install
+pnpm dev:all
+pnpm dev:check
+pnpm dev:check:fresh
+pnpm lint
+pnpm build
 ```
 
-## 🔗 Important Resources
+For AI-native local testing:
 
-### External Documentation
-- [Web Components MDN Docs](https://developer.mozilla.org/en-US/docs/Web/API/Web_Components)
-- [CustomEvent API](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent)
-- [Next.js 16 Documentation](https://nextjs.org/docs)
-- [React 19 Documentation](https://react.dev)
-- [Vite Documentation](https://vitejs.dev)
+```bash
+pnpm dev:all
+pnpm mcp:apps:dev
+pnpm mcp:check:local
+pnpm mcp:inspector
+```
 
-### In This Repository
-- Source code: `apps/` and `packages/`
-- Documentation: `*.md` files in root
-- Configuration: `package.json`, `vite.config.ts`, `next.config.mjs`
+## Production Demo
 
-## ❓ FAQ
+```bash
+pnpm prod:serve:local
+pnpm prod:check:local
+pnpm mcp:check
+```
 
-**Q: Where do I start?**
-A: Read [QUICKSTART.md](./QUICKSTART.md)
+Public demo endpoints currently use:
 
-**Q: How do I add a new micro app?**
-A: See [QUICKSTART.md#6-build-your-own-micro-app](./QUICKSTART.md#6-build-your-own-micro-app)
+- `https://portakit-demo.manojmukherjee.co.in`
+- `https://portakit-docs.manojmukherjee.co.in`
 
-**Q: How do apps communicate?**
-A: See [README.md#-communication-patterns](./README.md#-communication-patterns)
+## Notes
 
-**Q: Is this production-ready?**
-A: It's a POC. See [POC_SUMMARY.md#-checklist-for-production](./POC_SUMMARY.md#-checklist-for-production) for production steps
+Generated outputs are intentionally ignored and should not be committed:
 
-**Q: What about Module Federation?**
-A: This POC intentionally avoids Module Federation. See [POC_SUMMARY.md#no-module-federation](./POC_SUMMARY.md#no-module-federation) for why
-
-## 🎉 Next Steps
-
-1. **Get it running**: Follow [QUICKSTART.md](./QUICKSTART.md)
-2. **Understand it**: Read [POC_SUMMARY.md](./POC_SUMMARY.md)
-3. **Explore deeply**: Check [README.md](./README.md)
-4. **Build something**: Create a new micro app
-5. **Deploy it**: Follow production checklist
-
----
-
-**Choose your path:**
-- 🚀 **Just want it running?** → [QUICKSTART.md](./QUICKSTART.md)
-- 🏗️ **Want to understand the architecture?** → [POC_SUMMARY.md](./POC_SUMMARY.md)
-- 📖 **Need full documentation?** → [README.md](./README.md)
-- 👨‍💻 **Ready to code?** → [QUICKSTART.md#6-build-your-own-micro-app](./QUICKSTART.md#6-build-your-own-micro-app)
+- `dist/`
+- `.next/`
+- `.vite/`
+- `node_modules/`
+- Playwright screenshots, reports, and test results

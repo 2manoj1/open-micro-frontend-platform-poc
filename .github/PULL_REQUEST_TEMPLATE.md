@@ -7,6 +7,8 @@ What changed and why?
 - [ ] `pnpm lint`
 - [ ] `pnpm build`
 - [ ] `pnpm --filter @portakit/core validate` for SDK changes
+- [ ] `pnpm dev:check:fresh` for shell, app runtime, or CLI changes
+- [ ] `pnpm e2e:screenshots` for UI, docs screenshot, or demo flow changes
 - [ ] `pnpm audit --prod`
 
 ## Security and Privacy
@@ -17,4 +19,5 @@ What changed and why?
 ## Documentation
 
 - [ ] Public API or behavior changes update docs.
+- [ ] New or changed screenshots live under `docs/assets/examples/` or app-owned public assets.
 - [ ] Externally visible changes update `CHANGELOG.md`.

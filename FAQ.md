@@ -85,7 +85,7 @@ The same app can run in the normal shell or inside an AI host that understands t
 
 ## Can an app run inside ChatGPT, Claude, or another AI host?
 
-That is the vision. This POC does not claim direct production integration with every AI host today. It prepares the contract: manifest metadata, tools, resources, prompts, permissions, and async events. A future MCPApps adapter can map those contracts into any host that supports that style of app runtime.
+That is the vision. This prototype does not claim direct production integration with every AI host today. It prepares the contract: manifest metadata, tools, resources, prompts, permissions, and async events. A future MCPApps adapter can map those contracts into any host that supports that style of app runtime.
 
 ## How are runtime errors handled?
 
@@ -97,7 +97,7 @@ No. Each app can still own its BFF. The shell should not become a mega-BFF. The 
 
 ## Is this production ready?
 
-It is MVP/POC ready. For production, add:
+It is MVP-ready. For production, add:
 
 - registry service with immutable versioned manifests
 - auth and permission enforcement

@@ -41,7 +41,7 @@
     "mcp:check:local": "node scripts/check-mcp-cloud.mjs --base http://localhost:8787 --mcp-demo-origin http://localhost:5181 --allow-localhost",
     "mcp:inspector": "node scripts/mcp-inspector.mjs",
     "mcp:tunnel:config": "cloudflared tunnel route dns --overwrite-dns 9804562b-ff0b-467b-ad54-ac4887446a77 portakit-demo.manojmukherjee.co.in && cloudflared tunnel route dns --overwrite-dns 9804562b-ff0b-467b-ad54-ac4887446a77 portakit-docs.manojmukherjee.co.in",
-    "mcp:tunnel": "cloudflared tunnel --config cloudflare/mcp-apps-tunnel.yml run open-micro-platform-mcp",
+    "mcp:tunnel": "cloudflared tunnel --config cloudflare/mcp-apps-tunnel.yml run 9804562b-ff0b-467b-ad54-ac4887446a77",
     "prod:check:local": "node scripts/check-prod-local.mjs",
     "prod:serve:local": "node scripts/prod-serve-local.mjs",
     "docker:build": "docker compose build",

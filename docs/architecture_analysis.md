@@ -1,6 +1,6 @@
 # Future-Ready PortaKit Architecture (2026)
 
-This document provides a comprehensive technical analysis of the **PortaKit POC**. It examines the underlying architecture, the framework-neutral design system, the dynamic loading mechanism, asynchronous event-driven communication, error isolation strategies, and its unique integration with the **Model Context Protocol (MCP)** for AI-native execution.
+This document provides a comprehensive technical analysis of the **PortaKit prototype**. It examines the underlying architecture, the framework-neutral design system, the dynamic loading mechanism, asynchronous event-driven communication, error isolation strategies, and its unique integration with the **Model Context Protocol (MCP)** for AI-native execution.
 
 ---
 
@@ -114,7 +114,7 @@ The platform supports four different micro app runtime models, selected via the 
 ### C. HTML Fragment (`html-fragment`)
 * **Usage**: For static sites, SSG, SSR, or ISR fragments fetched server-side.
 * **How it works**: The Next.js shell Server Component fetches the HTML fragment from the remote during React Server Components (RSC) execution, sanitizes it (or treats it as trusted), and streams it within a React `<Suspense>` boundary.
-* **Static Site in RSC Example**: The *Knowledge Center* app in the POC renders a static HTML file served at `/static-micro-apps/knowledge.html` directly into the RSC layout, requiring zero client-side JS runtime footprint to display.
+* **Static Site in RSC Example**: The *Knowledge Center* app in the prototype renders a static HTML file served at `/static-micro-apps/knowledge.html` directly into the RSC layout, requiring zero client-side JS runtime footprint to display.
 
 ### D. Iframe (`iframe`)
 * **Usage**: For high-risk, untrusted, or legacy applications that require strict security sandboxing.
@@ -150,7 +150,7 @@ const unsubscribe = eventBus.on(PlatformEvents.THEME_CHANGED, (event) => {
 
 ## 🤖 5. AI-Native & MCP (Model Context Protocol) Integration
 
-The most forward-looking feature of this POC is its alignment with the **Model Context Protocol (MCP)**. Each micro app manifest acts as a capability surface declaration.
+The most forward-looking feature of this prototype is its alignment with the **Model Context Protocol (MCP)**. Each micro app manifest acts as a capability surface declaration.
 
 ### Manifest Capabilities
 A micro app declares its tools, prompts, resources, and namespaces:
@@ -178,7 +178,7 @@ The AI Assistant micro app demonstrates three AI integration patterns:
 
 ## 🛡️ 6. Failure Isolation & Observability
 
-To prevent a single corrupted remote from bringing down the entire platform shell, the POC implements aggressive error isolation:
+To prevent a single corrupted remote from bringing down the entire platform shell, the prototype implements aggressive error isolation:
 
 1. **Vite React Refresh Isolation**: Vite's React Fast Refresh preamble is loaded isolated-per-remote to prevent development hot-module replacement (HMR) variables from leaking globally.
 2. **Runtime Error Boundary**: Client islands wrap the custom element initialization in window-level error event listeners (`error` and `unhandledrejection`). If an app throws a runtime crash, the shell isolates the failure, unmounts the element, and displays a controlled fallback.

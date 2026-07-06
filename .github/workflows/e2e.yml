@@ -50,6 +50,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: platform-e2e-artifacts
+          if-no-files-found: warn
+          retention-days: 7
           path: |
             tools/platform-e2e/screenshots
             tools/platform-e2e/reports

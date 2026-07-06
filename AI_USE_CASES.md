@@ -1,6 +1,6 @@
 # AI Native Use Cases
 
-This POC treats every micro app as a portable capability surface. The same app can run in the Next.js shell, a PWA, a browser tab with agent tools, or an MCP Apps host.
+This prototype treats every micro app as a portable capability surface. The same app can run in the Next.js shell, a PWA, a browser tab with agent tools, or an MCP Apps host.
 
 ## 1. Browser Shell AI Copilot
 
@@ -41,7 +41,7 @@ The Ask flow is intentionally progressive:
 
 ## 2. Chrome Built-In AI
 
-Chrome built-in AI lets a web app perform AI tasks without deploying its own model service. In this POC, the AI Assistant checks:
+Chrome built-in AI lets a web app perform AI tasks without deploying its own model service. In this prototype, the AI Assistant checks:
 
 ```ts
 await LanguageModel.availability({ languages: ['en'] })
