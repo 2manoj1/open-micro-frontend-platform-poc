@@ -7,15 +7,35 @@ __v0_jsx-dev-runtime.ts
 .vercel/
 
 # Environment variables
-.env*.local
+.env
+.env.*
+!.env.example
 
-# Common ignores
-node_modules
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Framework and build output
 .next/
+out/
 dist/
+build/
 coverage/
+.turbo/
+.vite/
+
+# TypeScript and package-manager byproducts
 *.tsbuildinfo
 package-lock.json
+
+# Test and browser automation output
+playwright-report/
+test-results/
 tools/platform-e2e/reports/
 tools/platform-e2e/screenshots/
+
+# Logs and OS files
+*.log
+*.debug.log
+*.error.log
 .DS_Store
