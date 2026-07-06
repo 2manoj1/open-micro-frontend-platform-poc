@@ -2,7 +2,17 @@
   "name": "micro-frontend-platform",
   "version": "0.1.0",
   "private": true,
-  "description": "Future-Ready Micro Frontend Platform POC - Super App Shell + Self-Deployable Micro Apps",
+  "description": "OpenMF monorepo: framework-neutral micro frontend SDK, shell, and examples",
+  "author": "Manoj Mukherjee <info@manojmukherjee.co.in>",
+  "license": "MIT",
+  "homepage": "https://github.com/2manoj1/open-micro-frontend-platform-poc#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/2manoj1/open-micro-frontend-platform-poc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/2manoj1/open-micro-frontend-platform-poc/issues"
+  },
   "packageManager": "pnpm@10.33.2",
   "workspaces": [
     "apps/*",
@@ -16,6 +26,7 @@
     "build": "pnpm -r --filter @micro-frontend/design-system --filter @openmf/core --filter @micro-frontend/shell --filter @micro-frontend/customer-app --filter @micro-frontend/billing-app --filter @micro-frontend/analytics-app --filter @micro-frontend/admin-app --filter @micro-frontend/ai-assistant-app --filter @micro-frontend/vue-commerce-app --filter @micro-frontend/angular-ops-app --filter @micro-frontend/design-system-app --filter @micro-frontend/mcp-demo-app build",
     "start": "pnpm --filter @micro-frontend/shell start",
     "lint": "pnpm -r --filter @micro-frontend/design-system --filter @openmf/core --filter @micro-frontend/shell --filter @micro-frontend/mcp-apps-server lint",
+    "sdk:validate": "pnpm --filter @openmf/core validate",
     "e2e": "pnpm --filter @micro-frontend/platform-e2e test",
     "e2e:screenshots": "pnpm --filter @micro-frontend/platform-e2e screenshots",
     "mcp:apps": "pnpm --filter @micro-frontend/mcp-apps-server start",

@@ -1,5 +1,5 @@
 import { createServer, IncomingMessage, ServerResponse } from 'node:http';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import * as fs from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
@@ -243,8 +243,9 @@ export function createPlatformAppServer(options: PlatformAppOptions) {
           return;
         }
 
-        let filePath = join(staticDir, normalizedPath);
-        if (!filePath.startsWith(staticDir)) {
+        const staticRoot = resolve(staticDir);
+        const filePath = resolve(staticRoot, `.${normalizedPath}`);
+        if (filePath !== staticRoot && !filePath.startsWith(`${staticRoot}${sep}`)) {
           res.writeHead(403);
           res.end('Forbidden');
           return;

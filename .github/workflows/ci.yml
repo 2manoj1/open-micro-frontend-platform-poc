@@ -34,5 +34,5 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: SDK pack dry-run
-        run: pnpm --filter @micro-frontend/platform-sdk pack --dry-run
+      - name: SDK publish validation
+        run: pnpm --filter @openmf/core validate

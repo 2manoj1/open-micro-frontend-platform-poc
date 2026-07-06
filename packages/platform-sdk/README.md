@@ -15,6 +15,9 @@ The SDK gives shell teams and app teams a small standards-first contract:
 
 ```bash
 npm install @openmf/core
+pnpm add @openmf/core
+yarn add @openmf/core
+bun add @openmf/core
 ```
 
 This package is ESM-first and ships TypeScript declarations for every subpath export.

@@ -1,8 +1,8 @@
-# Open Micro Platform
+# OpenMF
 
-Future-ready micro frontend platform POC for self-deployable, AI-native apps.
+Framework-neutral, AI-native micro frontend platform for self-deployable apps.
 
-This project is an experiment in where frontend architecture is going: apps that can run in a normal web shell, stream through React Server Components, ship as static/SSR/SSG/ISR fragments, or become capability surfaces inside AI hosts through MCPApps-style metadata.
+This repository contains the OpenMF prototype and the publishable SDK package, `@openmf/core`. It explores where frontend architecture is going: apps that can run in a normal web shell, stream through React Server Components, ship as static/SSR/SSG/ISR fragments, or become capability surfaces inside AI hosts through MCPApps-style metadata.
 
 ![Future-ready micro frontend architecture](docs/assets/arch_mf.png)
 
@@ -81,6 +81,15 @@ The current SDK uses browser `CustomEvent`. A production platform can bridge the
 ## Platform SDK
 
 The reusable runtime lives in `packages/platform-sdk`.
+
+Install the SDK with any major package manager:
+
+```bash
+npm install @openmf/core
+pnpm add @openmf/core
+yarn add @openmf/core
+bun add @openmf/core
+```
 
 SDK entrypoints:
 
@@ -234,7 +243,7 @@ This starts the shell and each micro app as a separately built service. The shel
 ```bash
 pnpm lint
 pnpm build
-pnpm --filter @openmf/core pack --dry-run
+pnpm --filter @openmf/core validate
 ```
 
 Verified locally:
