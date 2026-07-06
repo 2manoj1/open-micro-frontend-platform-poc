@@ -9,11 +9,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@portakit/design-system": "workspace:*",
-    "@portakit/core": "workspace:*"
+    "@portakit/core": "workspace:*",
+    "@portakit/design-system": "workspace:*"
   },
   "devDependencies": {
     "typescript": "6.0.3",
-    "vite": "8.0.16"
+    "vite": "8.1.3"
   }
 }
