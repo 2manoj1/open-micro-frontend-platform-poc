@@ -83,7 +83,7 @@ export function MicroAppIsland({ appConfig }: { appConfig: MicroAppConfig }) {
         setRuntimeState(createMicroAppRuntimeState(appConfig, 'mounting'));
         await waitForMicroAppReady(container, {
           signal: readyAbortController.signal,
-          timeoutMs: appConfig.dev?.viteReactRefresh ? 10_000 : 4_000,
+          timeoutMs: getReadyTimeoutMs(appConfig),
         });
         if (!cancelled) {
           setRuntimeState(createMicroAppRuntimeState(appConfig, 'ready'));
@@ -167,6 +167,14 @@ export function MicroAppIsland({ appConfig }: { appConfig: MicroAppConfig }) {
       </Card>
     </div>
   );
+}
+
+function getReadyTimeoutMs(appConfig: MicroAppConfig): number {
+  if (appConfig.entryUrl.includes('/src/')) {
+    return 12_000;
+  }
+
+  return appConfig.dev?.viteReactRefresh ? 10_000 : 4_000;
 }
 
 function MicroAppErrorFallback({
